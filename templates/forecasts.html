@@ -1,0 +1,828 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demand Forecast | Predictive Spare Parts AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #263247;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #ffffff;
+            border-right: 1px solid #e8edf3;
+            padding: 27px 17px;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-size: 19px;
+            font-weight: 750;
+            color: #243b63;
+            padding: 0 12px;
+            margin-bottom: 8px;
+        }
+
+        .brand-sub {
+            color: #929bad;
+            font-size: 11px;
+            padding: 0 12px;
+            margin-bottom: 35px;
+        }
+
+        .nav-label {
+            font-size: 10px;
+            color: #a0a8b7;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            padding: 0 12px;
+            margin-bottom: 12px;
+        }
+
+        .nav-link {
+            display: block;
+            text-decoration: none;
+            color: #68758a;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .nav-link:hover {
+            background: #f0f4fa;
+            color: #315caa;
+        }
+
+        .nav-link.active {
+            background: #eaf1ff;
+            color: #315caa;
+            font-weight: 650;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 32px 38px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .page-title {
+            font-size: 25px;
+            font-weight: 700;
+            color: #263b5b;
+        }
+
+        .page-subtitle {
+            font-size: 13px;
+            color: #8993a4;
+            margin-top: 7px;
+        }
+
+        .status {
+            background: #eaf7ef;
+            color: #278452;
+            border-radius: 20px;
+            padding: 8px 14px;
+            font-size: 11px;
+            font-weight: 650;
+        }
+
+        .section-heading {
+            font-size: 16px;
+            color: #34445e;
+            margin-bottom: 16px;
+            font-weight: 650;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 17px;
+            margin-bottom: 30px;
+        }
+
+        .metric {
+            background: white;
+            padding: 21px;
+            border: 1px solid #e9edf3;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(30, 50, 80, 0.025);
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: #8993a4;
+            margin-bottom: 13px;
+        }
+
+        .metric-value {
+            font-size: 27px;
+            font-weight: 750;
+            color: #293e60;
+        }
+
+        .metric-note {
+            font-size: 11px;
+            color: #9ba4b2;
+            margin-top: 8px;
+        }
+
+        .forecast-panel {
+            background: white;
+            border: 1px solid #e9edf3;
+            border-radius: 12px;
+            padding: 23px;
+            margin-bottom: 25px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .panel-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #34445e;
+        }
+
+        .panel-description {
+            color: #929bad;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .legend {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            font-size: 11px;
+            color: #788497;
+        }
+
+        .legend span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .blue { background: #5685db; }
+        .purple { background: #9279d8; }
+        .teal { background: #45b8aa; }
+
+        .chart-row {
+            display: grid;
+            grid-template-columns: 85px 1fr;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 19px;
+        }
+
+        .chart-label {
+            font-size: 12px;
+            color: #6d7b90;
+        }
+
+        .bars {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .bar-line {
+            height: 9px;
+            border-radius: 10px;
+            min-width: 2px;
+        }
+
+        .bar-value {
+            font-size: 10px;
+            color: #7b8798;
+            margin-left: 5px;
+        }
+
+        .search-box {
+            width: 260px;
+            max-width: 100%;
+            border: 1px solid #e1e7ef;
+            border-radius: 7px;
+            padding: 10px 12px;
+            outline: none;
+            font-size: 12px;
+            color: #34445e;
+            background: #fff;
+        }
+
+        .search-box:focus {
+            border-color: #7196d7;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 760px;
+        }
+
+        th {
+            text-align: left;
+            background: #f7f9fc;
+            color: #8590a1;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 14px 12px;
+            font-weight: 700;
+        }
+
+        td {
+            border-bottom: 1px solid #eef1f5;
+            padding: 15px 12px;
+            font-size: 12px;
+            color: #526178;
+        }
+
+        tr:hover td {
+            background: #fafcff;
+        }
+
+        .part-code {
+            color: #315caa;
+            font-weight: 700;
+        }
+
+        .confidence {
+            padding: 5px 9px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 650;
+            display: inline-block;
+        }
+
+        .high {
+            background: #e7f6ed;
+            color: #278452;
+        }
+
+        .medium {
+            background: #fff3df;
+            color: #b77a22;
+        }
+
+        .low {
+            background: #ffebeb;
+            color: #c24d4d;
+        }
+
+        .unavailable {
+            background: #eef0f3;
+            color: #68758a;
+        }
+
+        .view-btn {
+            border: 1px solid #d9e4f5;
+            color: #4169aa;
+            background: #f2f6ff;
+            border-radius: 6px;
+            padding: 7px 12px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .view-btn:hover {
+            background: #e4edff;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #8b96a7;
+        }
+
+        .footer-note {
+            font-size: 11px;
+            color: #929bad;
+            margin-top: 18px;
+            line-height: 1.6;
+        }
+
+        .error {
+            color: #c24d4d;
+            font-size: 12px;
+            padding: 12px;
+            background: #fff0f0;
+            border-radius: 7px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        @media (max-width: 1000px) {
+            .metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+                border-right: none;
+                border-bottom: 1px solid #e8edf3;
+            }
+
+            .brand-sub {
+                margin-bottom: 15px;
+            }
+
+            .sidebar nav {
+                display: flex;
+                overflow-x: auto;
+                gap: 5px;
+            }
+
+            .nav-label {
+                display: none;
+            }
+
+            .nav-link {
+                white-space: nowrap;
+            }
+
+            .main {
+                padding: 22px 15px;
+            }
+
+            .metrics {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .metric {
+                padding: 15px;
+            }
+
+            .metric-value {
+                font-size: 22px;
+            }
+
+            .chart-row {
+                grid-template-columns: 65px 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">Predictive AI</div>
+        <div class="brand-sub">SPARE PARTS INTELLIGENCE</div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <nav>
+            <a class="nav-link" href="/">Overview</a>
+            <a class="nav-link" href="/inventory">Inventory</a>
+            <a class="nav-link active" href="/forecasts">Demand Forecasts</a>
+            <a class="nav-link" href="/suppliers">Suppliers</a>
+            <a class="nav-link" href="/anomalies">Anomalies</a>
+            <a class="nav-link" href="/simulation">What-if Simulation</a>
+            <a class="nav-link" href="/search">Spare Parts Search</a>
+            <a class="nav-link" href="/policies">Policy Assistant</a>
+            <a class="nav-link" href="/procurement">AI Procurement</a>
+        </nav>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1 class="page-title">Demand Forecasting</h1>
+                <p class="page-subtitle">
+                    Spare parts demand prediction and forecast analysis
+                </p>
+            </div>
+
+            <div class="status">Forecast Data Available</div>
+        </header>
+
+        <section>
+
+            <h2 class="section-heading">Forecast Overview</h2>
+
+            <div class="metrics">
+
+                <div class="metric">
+                    <div class="metric-label">Total Spare Parts</div>
+                    <div class="metric-value" id="totalParts">--</div>
+                    <div class="metric-note">Parts in forecast dataset</div>
+                </div>
+
+                <div class="metric">
+                    <div class="metric-label">High Confidence</div>
+                    <div class="metric-value" id="highConfidence">--</div>
+                    <div class="metric-note">Reliable historical coverage</div>
+                </div>
+
+                <div class="metric">
+                    <div class="metric-label">Average 30-Day Demand</div>
+                    <div class="metric-value" id="avg30">--</div>
+                    <div class="metric-note">Forecasted units</div>
+                </div>
+
+                <div class="metric">
+                    <div class="metric-label">Average 90-Day Demand</div>
+                    <div class="metric-value" id="avg90">--</div>
+                    <div class="metric-note">Forecasted units</div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="forecast-panel">
+
+            <div class="panel-header">
+                <div>
+                    <div class="panel-title">Forecast Horizon Comparison</div>
+                    <div class="panel-description">
+                        Average forecast demand across all spare parts
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <span><i class="dot blue"></i> 7 Days</span>
+                    <span><i class="dot purple"></i> 30 Days</span>
+                    <span><i class="dot teal"></i> 90 Days</span>
+                </div>
+            </div>
+
+            <div class="chart-row">
+                <div class="chart-label">7 Days</div>
+                <div class="bars">
+                    <div style="display:flex;align-items:center">
+                        <div class="bar-line blue" id="bar7"></div>
+                        <span class="bar-value" id="value7">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-row">
+                <div class="chart-label">30 Days</div>
+                <div class="bars">
+                    <div style="display:flex;align-items:center">
+                        <div class="bar-line purple" id="bar30"></div>
+                        <span class="bar-value" id="value30">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-row">
+                <div class="chart-label">90 Days</div>
+                <div class="bars">
+                    <div style="display:flex;align-items:center">
+                        <div class="bar-line teal" id="bar90"></div>
+                        <span class="bar-value" id="value90">--</span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="forecast-panel">
+
+            <div class="panel-header">
+
+                <div>
+                    <div class="panel-title">Individual Part Forecasts</div>
+                    <div class="panel-description">
+                        Demand predictions for each spare part
+                    </div>
+                </div>
+
+                <input
+                    type="text"
+                    class="search-box"
+                    id="searchInput"
+                    placeholder="Search by part code..."
+                    oninput="renderTable()"
+                >
+
+            </div>
+
+            <div class="error" id="errorMessage"></div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Part Code</th>
+                            <th>History (Weeks)</th>
+                            <th>Confidence</th>
+                            <th>7-Day Forecast</th>
+                            <th>30-Day Forecast</th>
+                            <th>90-Day Forecast</th>
+                            <th>Model</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="forecastTable">
+
+                        <tr>
+                            <td colspan="8" class="empty">
+                                Loading forecast information...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="footer-note">
+                Forecasts are based on the prepared historical usage analysis.
+                Confidence represents historical data coverage, not a calibrated
+                statistical prediction interval. Forecast values are displayed
+                in estimated demand units.
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+
+    let forecastData = [];
+
+    function safeNumber(value) {
+        const number = Number(value);
+        return Number.isFinite(number) ? number : 0;
+    }
+
+    function formatNumber(value) {
+        return safeNumber(value).toFixed(2);
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
+
+    function getConfidenceClass(confidence) {
+        const value = String(confidence || "").toLowerCase();
+
+        if (value === "high") return "high";
+        if (value === "medium") return "medium";
+        if (value === "low") return "low";
+
+        return "unavailable";
+    }
+
+    function getModelName(part) {
+        return part.model_used || part.model || "Prepared forecast";
+    }
+
+    function calculateAverage(key) {
+        if (!forecastData.length) return 0;
+
+        const total = forecastData.reduce(
+            (sum, part) => sum + safeNumber(part[key]),
+            0
+        );
+
+        return total / forecastData.length;
+    }
+
+    function updateDashboard(summary) {
+
+        const total = forecastData.length;
+
+        const high = forecastData.filter(
+            part => String(part.confidence).toLowerCase() === "high"
+        ).length;
+
+        const avg7 = calculateAverage("forecast_7_days");
+        const avg30 = safeNumber(summary.average_30_day_demand);
+        const avg90 = safeNumber(summary.average_90_day_demand);
+
+        document.getElementById("totalParts").textContent = total;
+        document.getElementById("highConfidence").textContent = high;
+        document.getElementById("avg30").textContent = formatNumber(avg30);
+        document.getElementById("avg90").textContent = formatNumber(avg90);
+
+        const maxValue = Math.max(avg7, avg30, avg90, 1);
+
+        document.getElementById("bar7").style.width =
+            Math.max((avg7 / maxValue) * 100, 1) + "%";
+
+        document.getElementById("bar30").style.width =
+            Math.max((avg30 / maxValue) * 100, 1) + "%";
+
+        document.getElementById("bar90").style.width =
+            Math.max((avg90 / maxValue) * 100, 1) + "%";
+
+        document.getElementById("value7").textContent = formatNumber(avg7);
+        document.getElementById("value30").textContent = formatNumber(avg30);
+        document.getElementById("value90").textContent = formatNumber(avg90);
+    }
+
+    function renderTable() {
+
+        const search = document.getElementById("searchInput")
+            .value.toLowerCase().trim();
+
+        const filtered = forecastData.filter(part =>
+            String(part.part_code || "").toLowerCase().includes(search)
+        );
+
+        const table = document.getElementById("forecastTable");
+
+        if (!filtered.length) {
+            table.innerHTML = `
+                <tr>
+                    <td colspan="8" class="empty">
+                        No matching spare parts found.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        table.innerHTML = filtered.map(part => {
+
+            const confidenceClass = getConfidenceClass(part.confidence);
+
+            return `
+                <tr>
+                    <td class="part-code">
+                        ${escapeHTML(part.part_code)}
+                    </td>
+
+                    <td>${escapeHTML(part.history_weeks ?? "N/A")}</td>
+
+                    <td>
+                        <span class="confidence ${confidenceClass}">
+                            ${escapeHTML(part.confidence || "Unavailable")}
+                        </span>
+                    </td>
+
+                    <td>${formatNumber(part.forecast_7_days)}</td>
+
+                    <td>${formatNumber(part.forecast_30_days)}</td>
+
+                    <td>${formatNumber(part.forecast_90_days)}</td>
+
+                    <td>${escapeHTML(getModelName(part))}</td>
+
+                    <td>
+                        <button
+                            class="view-btn"
+                            onclick="showDetails('${escapeHTML(part.part_code)}')"
+                        >
+                            View
+                        </button>
+                    </td>
+                </tr>
+            `;
+
+        }).join("");
+
+    }
+
+    function showDetails(partCode) {
+
+        const part = forecastData.find(
+            item => item.part_code === partCode
+        );
+
+        if (!part) return;
+
+        alert(
+            "DEMAND FORECAST DETAILS\n\n" +
+            "Part Code: " + part.part_code + "\n" +
+            "History Weeks: " + part.history_weeks + "\n" +
+            "Confidence: " + part.confidence + "\n\n" +
+            "7-Day Forecast: " + formatNumber(part.forecast_7_days) + "\n" +
+            "30-Day Forecast: " + formatNumber(part.forecast_30_days) + "\n" +
+            "90-Day Forecast: " + formatNumber(part.forecast_90_days) + "\n\n" +
+            "Model: " + getModelName(part)
+        );
+
+    }
+
+    async function loadForecasts() {
+
+        try {
+
+            const [forecastResponse, summaryResponse] = await Promise.all([
+                fetch("/api/forecasts"),
+                fetch("/api/forecast-summary")
+            ]);
+
+            if (!forecastResponse.ok) {
+                throw new Error("Forecast API returned an error.");
+            }
+
+            if (!summaryResponse.ok) {
+                throw new Error("Forecast summary API returned an error.");
+            }
+
+            const forecasts = await forecastResponse.json();
+            const summary = await summaryResponse.json();
+
+            if (!Array.isArray(forecasts)) {
+                throw new Error("Unexpected forecast API response format.");
+            }
+
+            forecastData = forecasts;
+
+            updateDashboard(summary);
+            renderTable();
+
+        } catch (error) {
+
+            console.error("Forecast loading error:", error);
+
+            document.getElementById("errorMessage").style.display = "block";
+
+            document.getElementById("errorMessage").textContent =
+                "Unable to load forecast data. Check the Flask server and API endpoints.";
+
+            document.getElementById("forecastTable").innerHTML = `
+                <tr>
+                    <td colspan="8" class="empty">
+                        Forecast data could not be loaded.
+                    </td>
+                </tr>
+            `;
+
+        }
+
+    }
+
+    loadForecasts();
+
+</script>
+
+</body>
+</html>

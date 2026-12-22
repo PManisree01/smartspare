@@ -1,0 +1,258 @@
+part_code,date,type,qty_change,balance_after,reference
+BRG-204,2026-09-21,Opening,0,12,Opening balance
+BRG-204,2026-09-21,Receipt,14,26,Replenishment
+BRG-204,2026-09-21,Issue,-3,23,Usage
+BRG-204,2026-09-28,Issue,-4,19,Usage
+BRG-204,2026-10-05,Issue,-3,16,Usage
+BRG-204,2026-10-12,Issue,-4,12,Usage
+BRG-204,2026-10-19,Receipt,14,26,Replenishment
+BRG-204,2026-10-19,Issue,-3,23,Usage
+BRG-204,2026-10-26,Issue,-4,19,Usage
+BRG-204,2026-11-02,Issue,-3,16,Usage
+BRG-204,2026-11-09,Issue,-4,12,Usage
+BRG-204,2026-11-16,Receipt,14,26,Replenishment
+BRG-204,2026-11-16,Issue,-3,23,Usage
+BRG-204,2026-11-23,Issue,-4,19,Usage
+BRG-204,2026-11-30,Issue,-3,16,Usage
+BRG-204,2026-12-07,Issue,-4,12,Usage
+BRG-204,2026-12-14,Receipt,3,15,Replenishment
+BRG-204,2026-12-14,Issue,-3,12,Usage
+BRG204-A,2026-09-21,Opening,0,0,Opening balance
+BRG-305,2026-09-21,Opening,0,30,Opening balance
+BRG-305,2026-09-21,Receipt,7,37,Replenishment
+BRG-305,2026-09-21,Issue,-1,36,Usage
+BRG-305,2026-09-28,Issue,-3,33,Usage
+BRG-305,2026-10-12,Issue,-3,30,Usage
+BRG-305,2026-10-19,Receipt,6,36,Replenishment
+BRG-305,2026-10-19,Issue,-3,33,Usage
+BRG-305,2026-10-26,Issue,-1,32,Usage
+BRG-305,2026-11-02,Issue,-2,30,Usage
+BRG-305,2026-11-16,Receipt,7,37,Replenishment
+BRG-305,2026-11-16,Issue,-2,35,Usage
+BRG-305,2026-11-23,Issue,-1,34,Usage
+BRG-305,2026-11-30,Issue,-2,32,Usage
+BRG-305,2026-12-07,Issue,-2,30,Usage
+BRG-305,2026-12-14,Receipt,2,32,Replenishment
+BRG-305,2026-12-14,Issue,-2,30,Usage
+MTR-101,2026-09-21,Opening,0,1,Opening balance
+MTR-101,2026-11-16,Receipt,1,2,Replenishment
+MTR-101,2026-11-30,Issue,-1,1,Usage
+MTR-102,2026-09-21,Opening,0,1,Opening balance
+BLT-B52,2026-09-21,Opening,0,18,Opening balance
+BLT-B52,2026-09-21,Receipt,16,34,Replenishment
+BLT-B52,2026-09-21,Issue,-3,31,Usage
+BLT-B52,2026-09-28,Issue,-7,24,Usage
+BLT-B52,2026-10-05,Issue,-4,20,Usage
+BLT-B52,2026-10-12,Issue,-2,18,Usage
+BLT-B52,2026-10-19,Receipt,14,32,Replenishment
+BLT-B52,2026-10-19,Issue,-4,28,Usage
+BLT-B52,2026-10-26,Issue,-3,25,Usage
+BLT-B52,2026-11-02,Issue,-4,21,Usage
+BLT-B52,2026-11-09,Issue,-3,18,Usage
+BLT-B52,2026-11-16,Receipt,6,24,Replenishment
+BLT-B52,2026-11-16,Issue,-1,23,Usage
+BLT-B52,2026-11-23,Issue,-1,22,Usage
+BLT-B52,2026-11-30,Issue,-4,18,Usage
+BLT-B52,2026-12-14,Receipt,1,19,Replenishment
+BLT-B52,2026-12-14,Issue,-1,18,Usage
+BLT-T10,2026-09-21,Opening,0,6,Opening balance
+BLT-T10,2026-09-21,Receipt,5,11,Replenishment
+BLT-T10,2026-09-21,Issue,-2,9,Usage
+BLT-T10,2026-09-28,Issue,-1,8,Usage
+BLT-T10,2026-10-05,Issue,-2,6,Usage
+BLT-T10,2026-10-19,Receipt,1,7,Replenishment
+BLT-T10,2026-10-19,Issue,-1,6,Usage
+BLT-T10,2026-11-16,Receipt,17,23,Replenishment
+BLT-T10,2026-11-23,Issue,-1,22,Usage
+BLT-T10,2026-11-30,Issue,-9,13,Usage
+BLT-T10,2026-12-07,Issue,-7,6,Usage
+BLT-T10,2026-12-14,Receipt,1,7,Replenishment
+BLT-T10,2026-12-14,Issue,-1,6,Usage
+BLT-C90,2026-09-21,Opening,0,2,Opening balance
+BLT-C90,2026-10-19,Receipt,1,3,Replenishment
+BLT-C90,2026-11-09,Issue,-1,2,Usage
+SNS-PX18,2026-09-21,Opening,0,14,Opening balance
+SNS-PX18,2026-09-21,Receipt,6,20,Replenishment
+SNS-PX18,2026-09-21,Issue,-2,18,Usage
+SNS-PX18,2026-09-28,Issue,-3,15,Usage
+SNS-PX18,2026-10-05,Issue,-1,14,Usage
+SNS-PX18,2026-10-19,Receipt,11,25,Replenishment
+SNS-PX18,2026-10-19,Issue,-2,23,Usage
+SNS-PX18,2026-10-26,Issue,-3,20,Usage
+SNS-PX18,2026-11-02,Issue,-5,15,Usage
+SNS-PX18,2026-11-09,Issue,-1,14,Usage
+SNS-PX18,2026-11-16,Receipt,4,18,Replenishment
+SNS-PX18,2026-11-16,Issue,-3,15,Usage
+SNS-PX18,2026-11-30,Issue,-1,14,Usage
+SNS-PX18,2026-12-10,Adjustment,-5,9,No job reference
+SNS-PX18,2026-12-14,Receipt,1,10,Replenishment
+SNS-PX18,2026-12-14,Issue,-1,9,Usage
+SNS-TH10,2026-09-21,Opening,0,7,Opening balance
+SNS-TH10,2026-09-21,Receipt,5,12,Replenishment
+SNS-TH10,2026-09-21,Issue,-1,11,Usage
+SNS-TH10,2026-09-28,Issue,-2,9,Usage
+SNS-TH10,2026-10-05,Issue,-1,8,Usage
+SNS-TH10,2026-10-12,Issue,-1,7,Usage
+SNS-TH10,2026-12-14,Receipt,1,8,Replenishment
+SNS-TH10,2026-12-14,Issue,-1,7,Usage
+SNS-PR05,2026-09-21,Opening,0,3,Opening balance
+SNS-PR05,2026-09-21,Receipt,2,5,Replenishment
+SNS-PR05,2026-09-28,Issue,-2,3,Usage
+SNS-PR05,2026-10-19,Receipt,3,6,Replenishment
+SNS-PR05,2026-10-19,Issue,-1,5,Usage
+SNS-PR05,2026-11-02,Issue,-1,4,Usage
+SNS-PR05,2026-11-09,Issue,-1,3,Usage
+SNS-PR05,2026-11-16,Receipt,2,5,Replenishment
+SNS-PR05,2026-11-23,Issue,-2,3,Usage
+SNS-PR05,2026-12-14,Receipt,1,4,Replenishment
+SNS-PR05,2026-12-14,Issue,-1,3,Usage
+SNS-LS02,2026-09-21,Opening,0,5,Opening balance
+SNS-LS02,2026-11-09,Receipt,10,15,Replenishment
+SNS-LS02,2026-11-09,Issue,-4,11,Usage
+SNS-LS02,2026-11-16,Issue,-2,9,Usage
+SNS-LS02,2026-11-23,Issue,-3,6,Usage
+SNS-LS02,2026-11-30,Issue,-1,5,Usage
+SNS-LS02,2026-12-07,Receipt,2,7,Replenishment
+SNS-LS02,2026-12-07,Issue,-1,6,Usage
+SNS-LS02,2026-12-14,Issue,-1,5,Usage
+FLT-101,2026-09-21,Opening,0,10,Opening balance
+FLT-101,2026-09-21,Receipt,7,17,Replenishment
+FLT-101,2026-09-28,Issue,-3,14,Usage
+FLT-101,2026-10-05,Issue,-1,13,Usage
+FLT-101,2026-10-12,Issue,-3,10,Usage
+FLT-101,2026-10-19,Receipt,8,18,Replenishment
+FLT-101,2026-10-26,Issue,-1,17,Usage
+FLT-101,2026-11-02,Issue,-3,14,Usage
+FLT-101,2026-11-09,Issue,-4,10,Usage
+FLT-101,2026-11-16,Receipt,11,21,Replenishment
+FLT-101,2026-11-16,Issue,-3,18,Usage
+FLT-101,2026-11-23,Issue,-1,17,Usage
+FLT-101,2026-11-30,Issue,-3,14,Usage
+FLT-101,2026-12-07,Issue,-4,10,Usage
+FLT-101,2026-12-14,Receipt,2,12,Replenishment
+FLT-101,2026-12-14,Issue,-2,10,Usage
+FLT-202,2026-09-21,Opening,0,45,Opening balance
+FLT-303,2026-09-21,Opening,0,90,Opening balance
+FLT-303,2026-09-21,Receipt,17,107,Replenishment
+FLT-303,2026-09-21,Issue,-2,105,Usage
+FLT-303,2026-09-28,Issue,-7,98,Usage
+FLT-303,2026-10-05,Issue,-4,94,Usage
+FLT-303,2026-10-12,Issue,-4,90,Usage
+FLT-303,2026-10-19,Receipt,14,104,Replenishment
+FLT-303,2026-10-19,Issue,-1,103,Usage
+FLT-303,2026-10-26,Issue,-5,98,Usage
+FLT-303,2026-11-02,Issue,-4,94,Usage
+FLT-303,2026-11-09,Issue,-4,90,Usage
+FLT-303,2026-11-16,Receipt,11,101,Replenishment
+FLT-303,2026-11-16,Issue,-2,99,Usage
+FLT-303,2026-11-23,Issue,-2,97,Usage
+FLT-303,2026-11-30,Issue,-2,95,Usage
+FLT-303,2026-12-07,Issue,-5,90,Usage
+FLT-303,2026-12-14,Receipt,7,97,Replenishment
+FLT-303,2026-12-14,Issue,-7,90,Usage
+VLV-SOL2,2026-09-21,Opening,0,4,Opening balance
+VLV-SOL2,2026-09-21,Receipt,6,10,Replenishment
+VLV-SOL2,2026-09-28,Issue,-1,9,Usage
+VLV-SOL2,2026-10-05,Issue,-4,5,Usage
+VLV-SOL2,2026-10-12,Issue,-1,4,Usage
+VLV-SOL2,2026-10-19,Receipt,5,9,Replenishment
+VLV-SOL2,2026-10-19,Issue,-1,8,Usage
+VLV-SOL2,2026-10-26,Issue,-3,5,Usage
+VLV-SOL2,2026-11-02,Issue,-1,4,Usage
+VLV-SOL2,2026-12-14,Receipt,1,5,Replenishment
+VLV-SOL2,2026-12-14,Issue,-1,4,Usage
+VLV-CHK1,2026-09-21,Opening,0,8,Opening balance
+VLV-CHK1,2026-09-21,Receipt,1,9,Replenishment
+VLV-CHK1,2026-10-12,Issue,-1,8,Usage
+VLV-CHK1,2026-10-19,Receipt,3,11,Replenishment
+VLV-CHK1,2026-10-19,Issue,-1,10,Usage
+VLV-CHK1,2026-11-02,Issue,-1,9,Usage
+VLV-CHK1,2026-11-09,Issue,-1,8,Usage
+VLV-CHK1,2026-11-16,Receipt,1,9,Replenishment
+VLV-CHK1,2026-11-23,Issue,-1,8,Usage
+VLV-CHK1,2026-12-14,Receipt,1,9,Replenishment
+VLV-CHK1,2026-12-14,Issue,-1,8,Usage
+VLV-REL3,2026-09-21,Opening,0,3,Opening balance
+SEL-35,2026-09-21,Opening,0,60,Opening balance
+SEL-35,2026-09-21,Receipt,16,76,Replenishment
+SEL-35,2026-09-21,Issue,-7,69,Usage
+SEL-35,2026-09-28,Issue,-5,64,Usage
+SEL-35,2026-10-05,Issue,-2,62,Usage
+SEL-35,2026-10-12,Issue,-2,60,Usage
+SEL-35,2026-10-19,Receipt,21,81,Replenishment
+SEL-35,2026-10-19,Issue,-8,73,Usage
+SEL-35,2026-10-26,Issue,-5,68,Usage
+SEL-35,2026-11-02,Issue,-5,63,Usage
+SEL-35,2026-11-09,Issue,-3,60,Usage
+SEL-35,2026-11-16,Receipt,22,82,Replenishment
+SEL-35,2026-11-16,Issue,-7,75,Usage
+SEL-35,2026-11-23,Issue,-5,70,Usage
+SEL-35,2026-11-30,Issue,-3,67,Usage
+SEL-35,2026-12-07,Issue,-7,60,Usage
+SEL-35,2026-12-14,Receipt,6,66,Replenishment
+SEL-35,2026-12-14,Issue,-6,60,Usage
+CPL-L95,2026-09-21,Opening,0,12,Opening balance
+CPL-L95,2026-09-21,Receipt,1,13,Replenishment
+CPL-L95,2026-10-05,Issue,-1,12,Usage
+CPL-L95,2026-10-19,Receipt,1,13,Replenishment
+CPL-L95,2026-11-02,Issue,-1,12,Usage
+CPL-L95,2026-11-16,Receipt,1,13,Replenishment
+CPL-L95,2026-11-16,Issue,-1,12,Usage
+GRS-EP2,2026-09-21,Opening,0,40,Opening balance
+GRS-EP2,2026-09-21,Receipt,21,61,Replenishment
+GRS-EP2,2026-09-21,Issue,-6,55,Usage
+GRS-EP2,2026-09-28,Issue,-3,52,Usage
+GRS-EP2,2026-10-05,Issue,-7,45,Usage
+GRS-EP2,2026-10-12,Issue,-5,40,Usage
+GRS-EP2,2026-10-19,Receipt,25,65,Replenishment
+GRS-EP2,2026-10-19,Issue,-9,56,Usage
+GRS-EP2,2026-10-26,Issue,-5,51,Usage
+GRS-EP2,2026-11-02,Issue,-5,46,Usage
+GRS-EP2,2026-11-09,Issue,-6,40,Usage
+GRS-EP2,2026-11-16,Receipt,21,61,Replenishment
+GRS-EP2,2026-11-16,Issue,-5,56,Usage
+GRS-EP2,2026-11-23,Issue,-6,50,Usage
+GRS-EP2,2026-11-30,Issue,-8,42,Usage
+GRS-EP2,2026-12-07,Issue,-2,40,Usage
+GRS-EP2,2026-12-14,Receipt,7,47,Replenishment
+GRS-EP2,2026-12-14,Issue,-7,40,Usage
+SEL-PRS9,2026-09-21,Opening,0,14,Opening balance
+CHN-08B,2026-09-21,Opening,0,5,Opening balance
+CHN-08B,2026-09-21,Receipt,3,8,Replenishment
+CHN-08B,2026-09-28,Issue,-1,7,Usage
+CHN-08B,2026-10-12,Issue,-2,5,Usage
+CHN-08B,2026-11-16,Receipt,2,7,Replenishment
+CHN-08B,2026-12-07,Issue,-2,5,Usage
+HTR-500,2026-09-21,Opening,0,4,Opening balance
+HTR-500,2026-09-21,Receipt,2,6,Replenishment
+HTR-500,2026-09-21,Issue,-2,4,Usage
+HTR-500,2026-10-19,Receipt,5,9,Replenishment
+HTR-500,2026-10-19,Issue,-2,7,Usage
+HTR-500,2026-10-26,Issue,-1,6,Usage
+HTR-500,2026-11-02,Issue,-2,4,Usage
+HTR-500,2026-11-16,Receipt,17,21,Replenishment
+HTR-500,2026-11-16,Issue,-2,19,Usage
+HTR-500,2026-11-30,Issue,-7,12,Usage
+HTR-500,2026-12-07,Issue,-8,4,Usage
+HTR-500,2026-12-14,Receipt,4,8,Replenishment
+HTR-500,2026-12-14,Issue,-4,4,Usage
+FUS-10A,2026-09-21,Opening,0,25,Opening balance
+FUS-10A,2026-09-21,Receipt,21,46,Replenishment
+FUS-10A,2026-09-21,Issue,-3,43,Usage
+FUS-10A,2026-09-28,Issue,-6,37,Usage
+FUS-10A,2026-10-05,Issue,-8,29,Usage
+FUS-10A,2026-10-12,Issue,-4,25,Usage
+FUS-10A,2026-10-19,Receipt,25,50,Replenishment
+FUS-10A,2026-10-19,Issue,-4,46,Usage
+FUS-10A,2026-10-26,Issue,-4,42,Usage
+FUS-10A,2026-11-02,Issue,-11,31,Usage
+FUS-10A,2026-11-09,Issue,-6,25,Usage
+FUS-10A,2026-11-16,Receipt,20,45,Replenishment
+FUS-10A,2026-11-16,Issue,-4,41,Usage
+FUS-10A,2026-11-23,Issue,-4,37,Usage
+FUS-10A,2026-11-30,Issue,-5,32,Usage
+FUS-10A,2026-12-07,Issue,-7,25,Usage
+FUS-10A,2026-12-14,Receipt,5,30,Replenishment
+FUS-10A,2026-12-14,Issue,-5,25,Usage
+FLT101,2026-09-21,Opening,0,0,Opening balance
+SNS-PX18B,2026-09-21,Opening,0,2,Opening balance

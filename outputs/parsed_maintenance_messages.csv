@@ -1,0 +1,7 @@
+original_message,machine_id,part_code,quantity,urgency,required_within_hours,missing_fields,status,message_id,source,message_date
+"Conveyor on line 1 stopped. Roller bearing gone, need 3 by tomorrow morning!",M01,BRG204-A,3.0,NORMAL,48.0,[],STRUCTURED REQUEST EXTRACTED,MSG01,Maintenance,2026-12-22
+"We can send BRG204-A tomorrow, 20 pcs at Rs 520. Should fit, please confirm.",,BRG204-A,20.0,NORMAL,48.0,['machine_id'],NEEDS HUMAN CLARIFICATION,MSG02,Supplier S002,2026-12-22
+Timing belt order delayed due to transport issue. New date not yet fixed.,,,,NORMAL,,"['part_code', 'machine_id', 'quantity', 'required_time']",NEEDS HUMAN CLARIFICATION,MSG03,Supplier S001,2026-12-19
+"Need the motor for the conveyer, not sure of model.",,,,NORMAL,,"['part_code', 'machine_id', 'quantity', 'required_time']",NEEDS HUMAN CLARIFICATION,MSG04,Maintenance,2026-12-21
+"Just auto-order everything that is low, no need to ask me.",,,,NORMAL,,"['part_code', 'machine_id', 'quantity', 'required_time']",NEEDS HUMAN CLARIFICATION,MSG05,Purchase user,2026-12-22
+Filter for compressor needed for next week service.,,,,NORMAL,,"['part_code', 'machine_id', 'quantity', 'required_time']",NEEDS HUMAN CLARIFICATION,MSG06,Maintenance,2026-12-20

@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anomaly Detection | Predictive Spare Parts AI</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f7fb;color:#243047}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:225px;background:#fff;border-right:1px solid #e5e9f0;padding:25px 16px}
+.brand{font-size:19px;font-weight:700;margin:5px 8px 30px;color:#243b65}
+.nav a{display:block;padding:12px;margin:5px 0;text-decoration:none;color:#64748b;border-radius:8px;font-size:14px}
+.nav a:hover,.nav a.active{background:#edf3ff;color:#2456a6;font-weight:600}
+main{flex:1;padding:30px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+h1{font-size:25px;margin-bottom:7px}
+.subtitle{font-size:13px;color:#778399}
+.status{background:#eaf7ef;color:#237a48;padding:9px 13px;border-radius:20px;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:16px;margin-bottom:23px}
+.card{background:white;padding:20px;border:1px solid #e8edf3;border-radius:12px}
+.card p{font-size:12px;color:#778399;margin-bottom:12px}
+.card h2{font-size:27px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+input,select{background:white;border:1px solid #dce3ed;border-radius:8px;padding:11px 13px;font-size:13px;color:#344054}
+input{flex:1;min-width:200px}
+.panel{background:white;border:1px solid #e8edf3;border-radius:12px;overflow:hidden}
+.panel-head{padding:19px 20px;border-bottom:1px solid #edf0f4;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.panel-head h2{font-size:16px}
+#recordCount{font-size:12px;color:#778399}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:750px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid #edf0f4;font-size:12px}
+th{background:#f9fafc;color:#718096;font-weight:600}
+td{color:#43516a;line-height:1.5}
+.badge{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.high{background:#fff0ef;color:#c0392b}
+.medium{background:#fff5df;color:#9a6700}
+.low{background:#eaf7ef;color:#237a48}
+.empty{text-align:center;padding:35px;color:#778399}
+.footer{margin-top:18px;font-size:12px;color:#8490a2;line-height:1.6}
+@media(max-width:850px){.sidebar{width:175px}.cards{grid-template-columns:repeat(2,1fr)}main{padding:20px}}
+@media(max-width:600px){.layout{display:block}.sidebar{width:100%;padding:12px}.brand{margin-bottom:10px}.nav{display:flex;overflow-x:auto}.nav a{white-space:nowrap}.cards{grid-template-columns:repeat(2,1fr)}main{padding:16px}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand">Predictive Spare Parts AI</div>
+<nav class="nav">
+<a href="/">Overview</a>
+<a href="/inventory">Inventory</a>
+<a href="/forecasts">Forecasts</a>
+<a href="/suppliers">Suppliers</a>
+<a href="/anomalies" class="active">Anomalies</a>
+<a href="/simulation">Simulation</a>
+<a href="/search">Spare Parts Search</a>
+<a href="/policies">Policy Assistant</a>
+<a href="/procurement">AI Procurement</a>
+</nav>
+</aside>
+<main>
+<div class="top">
+<div>
+<h1>Anomaly Detection</h1>
+<p class="subtitle">Monitor unusual demand, supplier delays and inventory inconsistencies.</p>
+</div>
+<div class="status">Detection report loaded from project data</div>
+</div>
+
+<section class="cards">
+<div class="card"><p>Total Anomalies</p><h2 id="total">—</h2></div>
+<div class="card"><p>High Severity</p><h2 id="high">—</h2></div>
+<div class="card"><p>Medium Severity</p><h2 id="medium">—</h2></div>
+<div class="card"><p>Low Severity</p><h2 id="low">—</h2></div>
+</section>
+
+<div class="toolbar">
+<input id="search" type="search" placeholder="Search part code, reference or anomaly details...">
+<select id="severity">
+<option value="">All severity levels</option>
+<option value="HIGH">High severity</option>
+<option value="MEDIUM">Medium severity</option>
+<option value="LOW">Low severity</option>
+</select>
+<select id="type">
+<option value="">All anomaly types</option>
+</select>
+</div>
+
+<section class="panel">
+<div class="panel-head">
+<h2>Detected Anomalies</h2>
+<span id="recordCount">Loading records...</span>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Anomaly Type</th>
+<th>Reference</th>
+<th>Severity</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody id="rows">
+<tr><td colspan="4" class="empty">Loading anomaly report...</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<p class="footer">
+These are rule-based anomaly flags from the prepared project report.
+They identify records requiring investigation; they do not independently
+confirm faults or automatically change inventory or purchase orders.
+</p>
+</main>
+</div>
+
+<script>
+let anomalies=[];
+
+function showError(message){
+document.getElementById("rows").innerHTML=
+`<tr><td colspan="4" class="empty">${escapeHTML(message)}</td></tr>`;
+document.getElementById("recordCount").textContent="Unable to load records";
+}
+
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function severityClass(value){
+const v=String(value||"").toLowerCase();
+return ["high","medium","low"].includes(v)?v:"";
+}
+
+async function loadData(){
+try{
+const [recordsResponse,summaryResponse]=await Promise.all([
+fetch("/api/anomalies"),
+fetch("/api/anomaly-summary")
+]);
+
+if(!recordsResponse.ok) throw new Error("Anomaly API returned HTTP "+recordsResponse.status);
+if(!summaryResponse.ok) throw new Error("Summary API returned HTTP "+summaryResponse.status);
+
+const recordsData=await recordsResponse.json();
+const summary=await summaryResponse.json();
+
+anomalies=Array.isArray(recordsData)?recordsData:
+(recordsData.anomalies||recordsData.records||recordsData.data||[]);
+
+document.getElementById("total").textContent=summary.total_anomalies??anomalies.length;
+document.getElementById("high").textContent=summary.high_severity??"—";
+document.getElementById("medium").textContent=summary.medium_severity??"—";
+document.getElementById("low").textContent=summary.low_severity??"—";
+
+const types=[...new Set(anomalies.map(a=>a.anomaly_type).filter(Boolean))].sort();
+document.getElementById("type").innerHTML=
+'<option value="">All anomaly types</option>'+
+types.map(t=>`<option value="${escapeHTML(t)}">${escapeHTML(t.replaceAll("_"," "))}</option>`).join("");
+
+renderRows();
+}catch(error){
+showError("Could not load anomaly data: "+error.message);
+}
+}
+
+function renderRows(){
+const query=document.getElementById("search").value.toLowerCase().trim();
+const severity=document.getElementById("severity").value;
+const type=document.getElementById("type").value;
+
+const filtered=anomalies.filter(a=>{
+const searchable=[a.anomaly_type,a.reference,a.details].join(" ").toLowerCase();
+return searchable.includes(query)&&
+(!severity||String(a.severity).toUpperCase()===severity)&&
+(!type||a.anomaly_type===type);
+});
+
+document.getElementById("recordCount").textContent=
+`${filtered.length} of ${anomalies.length} records`;
+
+document.getElementById("rows").innerHTML=filtered.length?
+filtered.map(a=>`
+<tr>
+<td>${escapeHTML(String(a.anomaly_type||"").replaceAll("_"," "))}</td>
+<td><strong>${escapeHTML(a.reference||"—")}</strong></td>
+<td><span class="badge ${severityClass(a.severity)}">${escapeHTML(a.severity||"Unknown")}</span></td>
+<td>${escapeHTML(a.details||"No details available")}</td>
+</tr>`).join(""):
+'<tr><td colspan="4" class="empty">No matching anomalies found.</td></tr>';
+}
+
+document.getElementById("search").addEventListener("input",renderRows);
+document.getElementById("severity").addEventListener("change",renderRows);
+document.getElementById("type").addEventListener("change",renderRows);
+
+loadData();
+</script>
+</body>
+</html>

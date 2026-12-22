@@ -1,0 +1,5 @@
+supplier_id,name,type,express_available,express_surcharge_pct,payment_terms,terms_on_file
+S001,Apex Bearings & Drives,Regular,Yes,25,Net 30,Yes
+S002,QuickSpare Industrial,Express,Yes,40,Advance,Yes
+S003,Deccan Electro Controls,Regular,Yes,30,Net 45,Yes
+S004,Nova Traders,Spot,No,0,,No

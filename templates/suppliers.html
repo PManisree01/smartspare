@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suppliers | Predictive Spare Parts AI</title>
+
+<style>
+:root {
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --text:#172033;
+  --muted:#718096;
+  --line:#e7ebf2;
+  --blue:#315efb;
+  --green:#16845b;
+  --orange:#c77b16;
+  --red:#d14343;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+header {
+  background:#fff;
+  border-bottom:1px solid var(--line);
+  padding:18px 5%;
+}
+
+.brand {
+  font-weight:750;
+  font-size:19px;
+}
+
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:17px;
+  margin-top:15px;
+}
+
+nav a {
+  color:#65718a;
+  text-decoration:none;
+  font-size:13px;
+}
+
+nav a.active {
+  color:var(--blue);
+  font-weight:700;
+}
+
+main {
+  max-width:1400px;
+  margin:auto;
+  padding:30px 5%;
+}
+
+h1 {
+  margin:0 0 8px;
+  font-size:28px;
+}
+
+.subtitle {
+  color:var(--muted);
+  margin-bottom:25px;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+  margin-bottom:24px;
+}
+
+.card {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:20px;
+  box-shadow:0 3px 12px #15213b08;
+}
+
+.card small {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.metric {
+  font-size:29px;
+  font-weight:750;
+  margin-top:10px;
+}
+
+.panel {
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:20px;
+  margin-top:18px;
+}
+
+.panel h2 {
+  font-size:18px;
+  margin:0 0 16px;
+}
+
+.toolbar {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+
+input,select {
+  padding:11px 13px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#fff;
+  color:var(--text);
+}
+
+input {
+  flex:1;
+  min-width:190px;
+}
+
+.table-wrap {
+  overflow-x:auto;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:850px;
+}
+
+th,td {
+  text-align:left;
+  padding:14px 12px;
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+}
+
+th {
+  color:var(--muted);
+  font-weight:650;
+  background:#fafbfe;
+}
+
+tbody tr:hover {
+  background:#f8faff;
+}
+
+.pill {
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:700;
+  background:#eaf1ff;
+  color:#315efb;
+}
+
+.good {
+  background:#e8f7ef;
+  color:var(--green);
+}
+
+.warn {
+  background:#fff4df;
+  color:var(--orange);
+}
+
+.bad {
+  background:#ffeded;
+  color:var(--red);
+}
+
+.note {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+  margin-top:15px;
+}
+
+#message {
+  color:var(--muted);
+  padding:15px 0;
+  font-size:13px;
+}
+
+@media(max-width:850px) {
+  .cards { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:500px) {
+  .cards { grid-template-columns:1fr; }
+  main { padding:22px 4%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">Predictive Spare Parts AI</div>
+
+  <nav>
+    <a href="/">Overview</a>
+    <a href="/inventory">Inventory</a>
+    <a href="/forecasts">Forecasts</a>
+    <a class="active" href="/suppliers">Suppliers</a>
+    <a href="/anomalies">Anomalies</a>
+    <a href="/simulation">Simulation</a>
+    <a href="/search">Spare Parts Search</a>
+    <a href="/policies">Policy Assistant</a>
+    <a href="/procurement">AI Procurement</a>
+  </nav>
+</header>
+
+<main>
+
+  <h1>Supplier Performance</h1>
+
+  <div class="subtitle">
+    Monitor supplier reliability, delivery delays, order fulfilment and express delivery options.
+  </div>
+
+  <section class="cards">
+
+    <div class="card">
+      <small>Total Suppliers</small>
+      <div class="metric" id="totalSuppliers">—</div>
+    </div>
+
+    <div class="card">
+      <small>Total Orders</small>
+      <div class="metric" id="totalOrders">—</div>
+    </div>
+
+    <div class="card">
+      <small>Received Orders</small>
+      <div class="metric" id="receivedOrders">—</div>
+    </div>
+
+    <div class="card">
+      <small>Open Orders</small>
+      <div class="metric" id="openOrders">—</div>
+    </div>
+
+  </section>
+
+  <section class="panel">
+
+    <h2>Supplier Performance Report</h2>
+
+    <div class="toolbar">
+
+      <input
+        id="search"
+        type="search"
+        placeholder="Search supplier ID or name..."
+      >
+
+      <select id="expressFilter">
+        <option value="">All express options</option>
+        <option value="yes">Express available</option>
+        <option value="no">No express option</option>
+      </select>
+
+    </div>
+
+    <div id="message">Loading supplier data...</div>
+
+    <div class="table-wrap">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Supplier ID</th>
+            <th>Supplier Name</th>
+            <th>Total Orders</th>
+            <th>Received</th>
+            <th>Open</th>
+            <th>Delayed Open</th>
+            <th>On-time Rate</th>
+            <th>Avg. Delay</th>
+            <th>Avg. Lead Time</th>
+            <th>Express</th>
+          </tr>
+        </thead>
+
+        <tbody id="supplierRows"></tbody>
+
+      </table>
+
+    </div>
+
+    <p class="note">
+      On-time rates are calculated from received orders in the prepared report.
+      Supplier performance is historical and does not guarantee future delivery.
+      Review order conditions before procurement.
+    </p>
+
+  </section>
+
+</main>
+
+<script>
+
+let suppliers = [];
+
+function number(value) {
+  const n = Number(value);
+  return Number.isFinite(n) ? n : 0;
+}
+
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+}
+
+function findValue(obj, keys, fallback=0) {
+  for (const key of keys) {
+    if (obj[key] !== undefined && obj[key] !== null) {
+      return obj[key];
+    }
+  }
+  return fallback;
+}
+
+function render() {
+
+  const query = document
+    .getElementById("search")
+    .value.toLowerCase();
+
+  const express = document
+    .getElementById("expressFilter")
+    .value;
+
+  const filtered = suppliers.filter(s => {
+
+    const id = String(
+      findValue(s,["supplier_id"],"")
+    ).toLowerCase();
+
+    const name = String(
+      findValue(s,["supplier_name","name"],"")
+    ).toLowerCase();
+
+    const hasExpress = Boolean(
+      findValue(s,["express_available"],false)
+    );
+
+    return (
+      (id.includes(query) || name.includes(query)) &&
+      (
+        !express ||
+        (express === "yes" ? hasExpress : !hasExpress)
+      )
+    );
+
+  });
+
+  document.getElementById("supplierRows").innerHTML =
+    filtered.map(s => {
+
+      const id = findValue(s,["supplier_id"],"—");
+      const name = findValue(s,["supplier_name","name"],"—");
+
+      const delayed = number(
+        findValue(s,["delayed_open_orders"],0)
+      );
+
+      const rate = number(
+        findValue(s,["on_time_rate_pct"],0)
+      );
+
+      const expressAvailable = Boolean(
+        findValue(s,["express_available"],false)
+      );
+
+      return `
+        <tr>
+          <td><strong>${safe(id)}</strong></td>
+          <td>${safe(name)}</td>
+          <td>${number(findValue(s,["total_orders"],0))}</td>
+          <td>${number(findValue(s,["received_orders"],0))}</td>
+          <td>${number(findValue(s,["open_orders"],0))}</td>
+
+          <td>
+            <span class="pill ${delayed ? "bad":"good"}">
+              ${delayed}
+            </span>
+          </td>
+
+          <td><strong>${rate.toFixed(2)}%</strong></td>
+
+          <td>
+            ${number(findValue(s,["average_delay_days"],0)).toFixed(2)}
+            days
+          </td>
+
+          <td>
+            ${number(findValue(s,["average_quoted_lead_days"],0)).toFixed(2)}
+            days
+          </td>
+
+          <td>
+            <span class="pill ${expressAvailable ? "good":"warn"}">
+              ${expressAvailable ? "Available":"No"}
+            </span>
+          </td>
+        </tr>
+      `;
+
+    }).join("");
+
+  document.getElementById("message").textContent =
+    filtered.length
+      ? `${filtered.length} of ${suppliers.length} suppliers`
+      : "No matching suppliers found.";
+
+}
+
+async function loadSuppliers() {
+
+  try {
+
+    const response = await fetch("/api/suppliers");
+
+    if (!response.ok) {
+      throw new Error("Supplier API returned an unsuccessful response.");
+    }
+
+    const supplierData = await response.json();
+
+    suppliers = Array.isArray(supplierData)
+      ? supplierData
+      : (
+          supplierData.suppliers ||
+          supplierData.records ||
+          supplierData.data ||
+          []
+        );
+
+    if (!Array.isArray(suppliers) || suppliers.length === 0) {
+      throw new Error("No supplier records were returned.");
+    }
+
+    // Calculate dashboard KPIs from the actual supplier records.
+    const totalSuppliers = suppliers.length;
+
+    const totalOrders = suppliers.reduce(
+      (sum,s) => sum + number(s.total_orders),0
+    );
+
+    const totalReceived = suppliers.reduce(
+      (sum,s) => sum + number(s.received_orders),0
+    );
+
+    const totalOpen = suppliers.reduce(
+      (sum,s) => sum + number(s.open_orders),0
+    );
+
+    document.getElementById("totalSuppliers").textContent =
+      totalSuppliers;
+
+    document.getElementById("totalOrders").textContent =
+      totalOrders;
+
+    document.getElementById("receivedOrders").textContent =
+      totalReceived;
+
+    document.getElementById("openOrders").textContent =
+      totalOpen;
+
+    render();
+
+  } catch(error) {
+
+    document.getElementById("message").textContent =
+      "Unable to load supplier data: " + error.message;
+
+  }
+
+}
+
+document
+  .getElementById("search")
+  .addEventListener("input",render);
+
+document
+  .getElementById("expressFilter")
+  .addEventListener("change",render);
+
+loadSuppliers();
+
+</script>
+
+</body>
+</html>

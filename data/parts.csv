@@ -1,0 +1,28 @@
+part_id,part_code,description,common_name,abbreviation,compatible_machines,supplier_id,unit_price_inr,lead_days,criticality,shelf_life_months,reorder_level,safety_stock,lifecycle_status
+P001,BRG-204,Deep groove ball bearing 20x47x14 sealed,conveyor roller bearing,DGBB,M01;M05,S001,450,12,High,,13,7,Active
+P002,BRG204-A,Ball bearing 20x47x14 open type (similar),roller bearing,BB,,S002,520,1,Medium,,0,0,Active
+P003,BRG-305,Deep groove ball bearing 25x62x17,drive end bearing,DGBB,M02;M03,S001,780,10,Medium,,5,2,Active
+P004,MTR-101,3-phase induction motor 2.2 kW,conveyor motor,IM,M01,S003,14500,21,High,,2,1,Active
+P005,MTR-102,3-phase induction motor 5.5 kW,compressor motor,IM,M02,S003,32000,28,High,,1,1,Active
+P006,BLT-B52,V-belt B52,fan belt,VB,M02;M05,S001,320,7,Medium,36,6,3,Active
+P007,BLT-T10,Timing belt T10-1210,sync belt,TB,M04,S001,950,14,High,36,8,4,Active
+P008,BLT-C90,Flat conveyor belt 600 mm,main belt,CB,M01,S001,8600,30,High,48,2,1,Active
+P009,SNS-PX18,Inductive proximity sensor M18,prox sensor,PROX,M01;M04,S003,1200,9,High,,7,4,Active
+P010,SNS-TH10,PT100 temperature sensor,temp probe,RTD,M02;M05,S003,900,9,Medium,,2,1,Active
+P011,SNS-PR05,Pressure transmitter 0-10 bar,pressure sensor,PT,M02,S003,4800,15,High,,4,2,Active
+P012,SNS-LS02,Photoelectric sensor,photo eye,PES,M04,S003,2100,10,Medium,,5,2,New
+P013,FLT-101,Air intake filter element,air filter,AF,M02,S001,650,8,High,24,8,5,Active
+P014,FLT-202,Hydraulic oil filter,oil filter,HOF,M06,S001,1100,12,Low,24,0,0,Obsolete
+P015,FLT-303,Coolant line filter,coolant filter,CF,M03,S001,400,7,Medium,24,8,4,Active
+P016,VLV-SOL2,Solenoid valve 5/2 24V,air valve,SOV,M02;M04,S003,2600,14,High,,4,2,Active
+P017,VLV-CHK1,Check valve 1 inch,non-return valve,NRV,M03,S002,850,5,Medium,,2,1,Active
+P018,VLV-REL3,Pressure relief valve,safety valve,PRV,M02,S003,3900,20,High,,1,1,Active
+P019,SEL-35,Oil seal 35x52x7,shaft seal,OS,M03;M05,S002,120,4,Medium,18,8,5,Active
+P020,CPL-L95,Jaw coupling L95,love joy coupling,JC,M03;M05,S001,1400,10,Medium,,2,1,Active
+P021,GRS-EP2,Lithium grease EP2 1 kg,bearing grease,GRS,M01;M02;M03;M05,S002,380,3,Low,12,9,6,Active
+P022,SEL-PRS9,Press ram seal kit,press seal,SK,M06,S001,2200,25,Low,24,0,0,Obsolete
+P023,CHN-08B,Roller chain 08B 5 m,drive chain,RC,M04,S001,1800,12,Medium,,2,1,Active
+P024,HTR-500,Sealing heater cartridge 500W,heater rod,HC,M04,S003,750,18,High,,11,5,Active
+P025,FUS-10A,Control fuse 10A,glass fuse,FU,M01;M02;M03;M04;M05,S004,15,6,Low,,11,6,Active
+P026,FLT101,Air filter element (intake),airfilter,AF,M02,S001,650,8,High,24,0,0,Duplicate?
+P027,SNS-PX18B,Inductive proximity sensor M18 (equivalent make),prox sensor,PROX,M01;M04,S002,1350,2,High,,0,0,Active

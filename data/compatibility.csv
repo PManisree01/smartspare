@@ -1,0 +1,45 @@
+part_code,machine_id,status,approved_by,source_doc
+BRG-204,M01,Approved,Maintenance Engineer,DOC1
+BRG-204,M05,Approved,Maintenance Engineer,DOC1
+BRG-305,M02,Approved,Maintenance Engineer,DOC1
+BRG-305,M03,Approved,Maintenance Engineer,DOC1
+MTR-101,M01,Approved,Maintenance Engineer,DOC1
+MTR-102,M02,Approved,Maintenance Engineer,DOC1
+BLT-B52,M02,Approved,Maintenance Engineer,DOC1
+BLT-B52,M05,Approved,Maintenance Engineer,DOC1
+BLT-T10,M04,Approved,Maintenance Engineer,DOC1
+BLT-C90,M01,Approved,Maintenance Engineer,DOC1
+SNS-PX18,M01,Approved,Maintenance Engineer,DOC1
+SNS-PX18,M04,Approved,Maintenance Engineer,DOC1
+SNS-TH10,M02,Approved,Maintenance Engineer,DOC1
+SNS-TH10,M05,Approved,Maintenance Engineer,DOC1
+SNS-PR05,M02,Approved,Maintenance Engineer,DOC1
+SNS-LS02,M04,Approved,Maintenance Engineer,DOC1
+FLT-101,M02,Approved,Maintenance Engineer,DOC1
+FLT-202,M06,Approved,Maintenance Engineer,DOC1
+FLT-303,M03,Approved,Maintenance Engineer,DOC1
+VLV-SOL2,M02,Approved,Maintenance Engineer,DOC1
+VLV-SOL2,M04,Approved,Maintenance Engineer,DOC1
+VLV-CHK1,M03,Approved,Maintenance Engineer,DOC1
+VLV-REL3,M02,Approved,Maintenance Engineer,DOC1
+SEL-35,M03,Approved,Maintenance Engineer,DOC1
+SEL-35,M05,Approved,Maintenance Engineer,DOC1
+CPL-L95,M03,Approved,Maintenance Engineer,DOC1
+CPL-L95,M05,Approved,Maintenance Engineer,DOC1
+GRS-EP2,M01,Approved,Maintenance Engineer,DOC1
+GRS-EP2,M02,Approved,Maintenance Engineer,DOC1
+GRS-EP2,M03,Approved,Maintenance Engineer,DOC1
+GRS-EP2,M05,Approved,Maintenance Engineer,DOC1
+SEL-PRS9,M06,Approved,Maintenance Engineer,DOC1
+CHN-08B,M04,Approved,Maintenance Engineer,DOC1
+HTR-500,M04,Approved,Maintenance Engineer,DOC1
+FUS-10A,M01,Approved,Maintenance Engineer,DOC1
+FUS-10A,M02,Approved,Maintenance Engineer,DOC1
+FUS-10A,M03,Approved,Maintenance Engineer,DOC1
+FUS-10A,M04,Approved,Maintenance Engineer,DOC1
+FUS-10A,M05,Approved,Maintenance Engineer,DOC1
+BRG204-A,M01,Unconfirmed,,DOC1
+BRG-305,M01,Not compatible,Maintenance Engineer,DOC1
+BLT-B52,M04,Not compatible,Maintenance Engineer,DOC1
+SNS-PX18B,M01,Approved,Maintenance Engineer,DOC1
+SNS-PX18B,M04,Approved,Maintenance Engineer,DOC1

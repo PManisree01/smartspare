@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Procurement Assistant</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #243047;
+        }
+        header {
+            background: white;
+            padding: 22px 5%;
+            border-bottom: 1px solid #e7eaf0;
+        }
+        header h1 { margin: 0; font-size: 25px; }
+        header p { color: #758096; margin-bottom: 0; }
+        nav { margin-top: 15px; display: flex; gap: 18px; flex-wrap: wrap; }
+        nav a { color: #52627d; text-decoration: none; font-size: 14px; }
+        main { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        .card {
+            background: white; border: 1px solid #e8ebf1;
+            border-radius: 12px; padding: 22px; margin-bottom: 20px;
+        }
+        h2 { font-size: 18px; margin-top: 0; }
+        label { display: block; margin: 14px 0 7px; font-weight: 600; }
+        textarea, input {
+            width: 100%; padding: 12px; border: 1px solid #dce2eb;
+            border-radius: 8px; font: inherit;
+        }
+        textarea { min-height: 110px; resize: vertical; }
+        button {
+            margin-top: 15px; padding: 12px 20px; border: 0;
+            border-radius: 8px; background: #315ee7; color: white;
+            font-weight: 600; cursor: pointer;
+        }
+        button:disabled { opacity: .6; cursor: wait; }
+        .muted { color: #78849a; font-size: 13px; }
+        .result { white-space: pre-wrap; line-height: 1.65; }
+        .status { padding: 12px; border-radius: 8px; background: #f1f5ff; margin-top: 15px; }
+        .warning { background: #fff6e8; color: #825516; }
+        .error { background: #fff0f0; color: #a52b2b; }
+        .success { background: #edf9f1; color: #21683b; }
+        footer { text-align: center; padding: 25px; color: #8791a2; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>AI Procurement Assistant</h1>
+    <p>Intelligent spare-parts procurement with human approval controls.</p>
+    <nav>
+        <a href="/">Overview</a>
+        <a href="/inventory">Inventory</a>
+        <a href="/forecasts">Forecasts</a>
+        <a href="/suppliers">Suppliers</a>
+        <a href="/anomalies">Anomalies</a>
+        <a href="/simulation">Simulation</a>
+        <a href="/search">Search</a>
+        <a href="/policies">Policies</a>
+    </nav>
+</header>
+
+<main>
+    <section class="card">
+        <h2>Process a procurement request</h2>
+        <p class="muted">
+            Describe a maintenance requirement in plain language.
+            The assistant will extract details and evaluate the request.
+        </p>
+
+        <label for="message">Maintenance or purchase request</label>
+        <textarea id="message" placeholder="Example: Machine M01 needs 3 BRG-204 bearings urgently within 24 hours."></textarea>
+
+        <label for="requestDate">Request date</label>
+        <input id="requestDate" type="date" value="2026-12-22">
+
+        <button id="processBtn" onclick="processRequest()">Evaluate Request</button>
+        <div id="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+        <h2>Procurement evaluation</h2>
+        <div id="result" class="result muted">
+            Submit a request to view its evaluation.
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Human approval control</h2>
+        <p>
+            Purchase recommendations are drafts only. A human approver must
+            review and authorize procurement. This page does not create or send
+            purchase orders.
+        </p>
+        <div class="status warning">
+            <strong>Control:</strong> No automatic purchase order execution.
+        </div>
+    </section>
+</main>
+
+<footer>Predictive Spare Parts AI · Procurement Module</footer>
+
+<script>
+async function processRequest() {
+    const message = document.getElementById("message").value.trim();
+    const requestDate = document.getElementById("requestDate").value;
+    const button = document.getElementById("processBtn");
+    const status = document.getElementById("status");
+    const result = document.getElementById("result");
+
+    if (!message) {
+        status.className = "status error";
+        status.textContent = "Please enter a maintenance or purchase request.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Evaluating...";
+    status.className = "status";
+    status.textContent = "Processing request...";
+    result.textContent = "";
+
+    try {
+        const response = await fetch("/api/agent/process", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                message: message,
+                request_date: requestDate
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || data.message || "Request failed.");
+        }
+
+        result.className = "result";
+        result.textContent = JSON.stringify(data, null, 2);
+        status.className = "status success";
+        status.textContent = "Request evaluated. Review the result and any approval requirements.";
+    } catch (error) {
+        status.className = "status error";
+        status.textContent = "Could not process request: " + error.message;
+        result.textContent = "Check the Flask server and API response.";
+    } finally {
+        button.disabled = false;
+        button.textContent = "Evaluate Request";
+    }
+}
+</script>
+</body>
+</html>

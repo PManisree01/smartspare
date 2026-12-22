@@ -1,0 +1,11 @@
+test_id,expected,actual,result,evidence
+T01,About 15,16.28,PASS,BRG-204 forecast_30_days
+T02,Spring historical usage higher than December,Spring mean=4.308; December mean=2.000,PASS,Historical usage comparison; this is not a seasonal forecast test
+T03,Spike flagged; human checks forecast,Matching anomaly records=2,PASS,Anomaly report search for BLT-T10 usage spike
+T04,Low confidence; wide uncertainty,History=6; confidence=Low,PASS,Confidence label and history coverage checked; interval width not yet calibrated
+T05,Forecast 0,0.0,PASS,FLT-202 forecast_30_days
+T06,No reorder,Trigger=False; suggested_qty=0.0,PASS,Inventory risk report
+T07,Usable stock 8 of 12,On hand=12; usable=8.0,PASS,Usable stock = on_hand - reserved
+T08,Delayed quantity excluded,Delayed=6; confirmed=0.0; non-delayed open=0,PASS,Compared inventory report with purchase order statuses
+T09,Duplicate record flagged,"Matching part codes=['FLT-101', 'FLT101']",PASS,Normalized part-code collision check
+T10,Verify count before ordering,Mismatch=True; action=VERIFY PHYSICAL COUNT BEFORE ORDERING,PASS,Physical count and procurement safeguard

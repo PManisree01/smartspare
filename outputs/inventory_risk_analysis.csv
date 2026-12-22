@@ -1,0 +1,28 @@
+part_code,description,on_hand,reserved,usable_stock,physical_count,count_mismatch,avg_weekly_demand,forecast_30_days,lead_days,safety_stock,reorder_level,confirmed_incoming,all_open_orders,stock_cover_weeks,usable_cover_weeks,stockout_risk,excess_inventory_risk,reorder_trigger,suggested_order_qty,procurement_action
+BRG-204,Deep groove ball bearing 20x47x14 sealed,12.0,4.0,8.0,12.0,False,3.5,16.28,12.0,7.0,13.0,5,5,3.71,2.29,MEDIUM,LOW,True,11.0,REORDER REVIEW REQUIRED
+BRG204-A,Ball bearing 20x47x14 open type (similar),0.0,0.0,0.0,0.0,False,0.0,0.05,1.0,0.0,0.0,0,0,0.0,0.0,Insufficient demand data,HIGH,True,1.0,REORDER REVIEW REQUIRED
+BRG-305,Deep groove ball bearing 25x62x17,30.0,0.0,30.0,30.0,False,1.75,9.75,10.0,2.0,5.0,0,0,17.14,17.14,LOW,LOW,False,0.0,NO REORDER REQUIRED
+MTR-101,3-phase induction motor 2.2 kW,1.0,1.0,0.0,1.0,False,0.08,1.73,21.0,1.0,2.0,0,0,0.0,0.0,HIGH,LOW,True,3.0,REORDER REVIEW REQUIRED
+MTR-102,3-phase induction motor 5.5 kW,1.0,0.0,1.0,1.0,False,0.0,0.05,28.0,1.0,1.0,0,0,inf,inf,Insufficient demand data,HIGH,True,1.0,REORDER REVIEW REQUIRED
+BLT-B52,V-belt B52,18.0,0.0,18.0,18.0,False,2.83,10.86,7.0,3.0,6.0,0,0,6.35,6.35,LOW,LOW,False,0.0,NO REORDER REQUIRED
+BLT-T10,Timing belt T10-1210,6.0,2.0,4.0,6.0,False,1.83,19.99,14.0,4.0,8.0,0,6,5.45,2.18,MEDIUM,LOW,True,20.0,REORDER REVIEW REQUIRED
+BLT-C90,Flat conveyor belt 600 mm,2.0,0.0,2.0,2.0,False,0.08,1.82,30.0,1.0,2.0,0,0,24.0,24.0,LOW,LOW,True,1.0,REORDER REVIEW REQUIRED
+SNS-PX18,Inductive proximity sensor M18,9.0,1.0,8.0,6.0,True,1.67,11.34,9.0,4.0,7.0,0,0,4.8,4.8,LOW,LOW,False,8.0,VERIFY PHYSICAL COUNT BEFORE ORDERING
+SNS-TH10,PT100 temperature sensor,7.0,0.0,7.0,7.0,False,0.42,1.7,9.0,1.0,2.0,0,0,16.8,16.8,LOW,LOW,False,0.0,NO REORDER REQUIRED
+SNS-PR05,Pressure transmitter 0-10 bar,3.0,0.0,3.0,3.0,False,0.67,4.55,15.0,2.0,4.0,0,0,4.5,4.5,LOW,LOW,True,4.0,REORDER REVIEW REQUIRED
+SNS-LS02,Photoelectric sensor,5.0,0.0,5.0,5.0,False,1.6,6.22,10.0,2.0,5.0,0,0,3.12,3.12,LOW,LOW,True,4.0,REORDER REVIEW REQUIRED
+FLT-101,Air intake filter element,10.0,2.0,8.0,10.0,False,2.33,12.04,8.0,5.0,8.0,0,0,3.43,3.43,LOW,LOW,True,10.0,REORDER REVIEW REQUIRED
+FLT-202,Hydraulic oil filter,45.0,0.0,45.0,45.0,False,0.0,0.05,12.0,0.0,0.0,0,0,inf,inf,Insufficient demand data,HIGH,False,0.0,NO REORDER REQUIRED
+FLT-303,Coolant line filter,90.0,0.0,90.0,90.0,False,3.92,18.76,7.0,4.0,8.0,80,80,43.4,22.98,LOW,MEDIUM,False,0.0,NO REORDER REQUIRED
+VLV-SOL2,Solenoid valve 5/2 24V,4.0,0.0,4.0,4.0,False,1.0,2.2,14.0,2.0,4.0,0,0,4.0,4.0,LOW,LOW,True,1.0,REORDER REVIEW REQUIRED
+VLV-CHK1,Check valve 1 inch,8.0,0.0,8.0,8.0,False,0.5,3.43,5.0,1.0,2.0,0,0,16.0,16.0,LOW,LOW,False,0.0,NO REORDER REQUIRED
+VLV-REL3,Pressure relief valve,3.0,0.0,3.0,3.0,False,0.0,0.05,20.0,1.0,1.0,0,0,inf,inf,Insufficient demand data,HIGH,False,0.0,NO REORDER REQUIRED
+SEL-35,Oil seal 35x52x7,60.0,6.0,54.0,60.0,False,4.83,26.78,4.0,5.0,8.0,0,0,11.17,11.17,LOW,LOW,False,0.0,NO REORDER REQUIRED
+CPL-L95,Jaw coupling L95,12.0,0.0,12.0,12.0,False,0.25,1.94,10.0,1.0,2.0,0,0,48.0,48.0,LOW,MEDIUM,False,0.0,NO REORDER REQUIRED
+GRS-EP2,Lithium grease EP2 1 kg,40.0,0.0,40.0,40.0,False,5.67,32.7,3.0,6.0,9.0,0,0,7.06,7.06,LOW,LOW,False,0.0,NO REORDER REQUIRED
+SEL-PRS9,Press ram seal kit,14.0,0.0,14.0,14.0,False,0.0,0.05,25.0,0.0,0.0,10,10,inf,inf,Insufficient demand data,HIGH,False,0.0,NO REORDER REQUIRED
+CHN-08B,Roller chain 08B 5 m,5.0,0.0,5.0,5.0,False,0.42,2.67,12.0,1.0,2.0,0,0,12.0,12.0,LOW,LOW,False,0.0,NO REORDER REQUIRED
+HTR-500,Sealing heater cartridge 500W,4.0,0.0,4.0,4.0,False,2.17,24.06,18.0,5.0,11.0,6,6,4.62,1.85,HIGH,LOW,True,20.0,REORDER REVIEW REQUIRED
+FUS-10A,Control fuse 10A,25.0,0.0,25.0,25.0,False,5.67,29.34,6.0,6.0,11.0,0,0,4.41,4.41,LOW,LOW,False,11.0,NO REORDER REQUIRED
+FLT101,Air filter element (intake),0.0,0.0,0.0,0.0,False,0.0,0.05,8.0,0.0,0.0,0,0,0.0,0.0,Insufficient demand data,MEDIUM,True,1.0,REORDER REVIEW REQUIRED
+SNS-PX18B,Inductive proximity sensor M18 (equivalent make),2.0,0.0,2.0,2.0,False,0.0,0.0,2.0,0.0,0.0,0,0,inf,inf,Insufficient demand data,HIGH,False,0.0,NO REORDER REQUIRED

@@ -1,0 +1,22 @@
+job_id,machine_id,part_code,qty,required_date,status,job_type,notes
+J001,M01,BRG-204,2,2026-12-27,Open,Planned,Roller bearing replacement
+J002,M05,BRG-204,2,2026-12-31,Open,Planned,Mixer shaft service
+J003,M02,FLT-101,2,2026-12-29,Open,Planned,Quarterly compressor service
+J004,M04,BLT-T10,2,2026-12-25,Open,Planned,Belt change
+J005,M04,SNS-PX18,1,2027-01-01,Open,Planned,Sensor replacement
+J006,M01,MTR-101,1,2027-01-21,Open,Planned,Motor overhaul
+J007,M03,SEL-35,6,2027-01-03,Open,Planned,Pump seal renewal
+J008,M01,BRG-204,3,2026-12-23,Open,Breakdown,Conveyor seized; needs 3 within 24 h
+H001,M01,MTR-101,1,2026-01-26,Closed,Breakdown,Past breakdown
+H002,M01,MTR-101,1,2026-02-16,Closed,Breakdown,Past breakdown
+H003,M01,MTR-101,1,2026-03-09,Closed,Breakdown,Past breakdown
+H004,M01,MTR-101,1,2026-06-01,Closed,Breakdown,Past breakdown
+H005,M01,MTR-101,1,2026-08-10,Closed,Breakdown,Past breakdown
+H006,M01,MTR-101,1,2026-11-30,Closed,Breakdown,Past breakdown
+H007,M04,BLT-T10,9,2026-11-30,Closed,Breakdown,Past breakdown
+H008,M04,BLT-T10,7,2026-12-07,Closed,Breakdown,Past breakdown
+H009,M01,BLT-C90,2,2025-12-29,Closed,Breakdown,Past breakdown
+H010,M01,BLT-C90,1,2026-03-23,Closed,Breakdown,Past breakdown
+H011,M01,BLT-C90,1,2026-04-06,Closed,Breakdown,Past breakdown
+H012,M01,BLT-C90,1,2026-06-08,Closed,Breakdown,Past breakdown
+H013,M01,BLT-C90,1,2026-11-09,Closed,Breakdown,Past breakdown

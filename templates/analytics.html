@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytics | Predictive Spare Parts AI</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;padding:20px;background:#0b1220;color:#e6edf7;font-family:system-ui,sans-serif}
+a{color:#38bdf8}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+.card{background:#131c2e;border:1px solid #24324d;border-radius:14px;padding:16px}
+.card b{display:block;font-size:28px}
+.wide{grid-column:1/-1}.box{position:relative;height:280px}
+h2{font-size:16px;margin:0 0 8px}p{color:#9fb0c9;font-size:13px}
+select{background:#0b1220;color:#e6edf7;border:1px solid #24324d;border-radius:8px;padding:6px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<a href="/">← Dashboard</a>
+<h1>Analytics</h1>
+<label>Part (demand graph) <select id="part"></select></label>
+<label>Months (movement and spend) <select id="range"><option value="99">All</option><option value="6">Last 6</option><option value="3">Last 3</option></select></label>
+<div class="cards" id="cards">Loading…</div>
+<div class="grid" id="grid"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const titles=["Inventory status (parts)","Demand: actual and forecast (units per week)","Latest recorded machine condition","Lowest stock cover (days)","Supplier performance","Inventory movement (units)","Procurement spend (₹)"];
+grid.innerHTML=titles.map((t,i)=>`<section class="card ${i==6?'wide':''}"><h2>${t}</h2><div class="box"><canvas id="c${i}"></canvas></div><p id="n${i}"></p></section>`).join('');
+const charts=[];
+function draw(i,type,labels,datasets,note,xTitle,yTitle,extra={}){
+  charts[i]?.destroy();
+  const scales=type=='doughnut'?{}:{x:{title:{display:!!xTitle,text:xTitle}},y:{beginAtZero:true,title:{display:!!yTitle,text:yTitle}},...extra.scales};
+  charts[i]=new Chart(document.getElementById('c'+i),{type,data:{labels,datasets},options:{maintainAspectRatio:false,animation:!matchMedia('(prefers-reduced-motion: reduce)').matches,indexAxis:extra.axis||'x',scales}});
+  document.getElementById('n'+i).textContent=labels.length?note:'Insufficient Data';
+}
+Chart.defaults.color='#9fb0c9';
+fetch('/api/analytics').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  const c=d.cards;
+  cards.innerHTML=[["Units on hand",c.units],["High-criticality parts low",c.critical],["Machines in Warning/Critical",c.machines],["Predicted 30-day shortages",c.shortages]].map(([k,v])=>`<div class="card">${k}<b>${v}</b></div>`).join('');
+  draw(0,'doughnut',Object.keys(d.status),[{data:Object.values(d.status),backgroundColor:['#14b8a6','#f59e0b','#ef4444']}],`${c.reserved} of ${c.units} units are reserved.`);
+  draw(2,'bar',Object.keys(d.machines),[{label:'Machines',data:Object.values(d.machines),backgroundColor:'#38bdf8'}],'Recorded condition only. This is not a failure prediction.','Condition','Machines');
+  draw(3,'bar',d.stockout.map(x=>x.part_code),[{label:'Days of cover',data:d.stockout.map(x=>x.days),backgroundColor:'#f97316'}],'Usable stock ÷ forecast daily demand. Excludes incoming orders and parts forecast below 1 unit in 30 days.','Days','Part',{axis:'y'});
+  draw(4,'bar',d.suppliers.map(x=>x.supplier_name),[{label:'On-time %',data:d.suppliers.map(x=>x.on_time_rate_pct),backgroundColor:'#14b8a6'},{label:'Quoted lead days',data:d.suppliers.map(x=>x.average_quoted_lead_days),backgroundColor:'#3b82f6',yAxisID:'y1'}],'Historical figures. Prices are not compared because suppliers sell different parts.','Supplier','On-time %',{scales:{y1:{position:'right',beginAtZero:true,grid:{display:false},title:{display:true,text:'Days'}}}});
+  const months=()=>{
+    const n=+range.value,m=d.movement.slice(-n),s=d.spend.slice(-n);
+    draw(5,'line',m.map(x=>x.month),[['received','#14b8a6'],['consumed','#f59e0b']].map(([k,col])=>({label:k,data:m.map(x=>x[k]),borderColor:col,backgroundColor:col+'44',fill:true})),'From recorded stock transactions. The first and last months may be partial.','Month','Units');
+    draw(6,'line',[...s.map(x=>x.month),'Next order (est.)'],[{label:'Ordered value',data:s.map(x=>x.value),borderColor:'#38bdf8'},{label:'Estimate',data:[...s.map(()=>null),d.estimate],borderColor:'#f59e0b',pointRadius:6}],`Estimate: suggested quantities × list price = ₹${d.estimate.toLocaleString('en-IN')}. Blocked parts are excluded.`,'Month','₹');
+  };
+  const demand=()=>{
+    const h=d.history[part.value]||{weeks:[],qty:[]},f=d.forecast[part.value]||[],days=[7,30,90];
+    const rate=f.map((v,i)=>v==null?null:v/days[i]*7),pad=h.weeks.map(()=>null);
+    draw(1,'line',[...h.weeks,'7-day','30-day','90-day'],[{label:'Actual',data:h.qty,borderColor:'#38bdf8'},{label:'Forecast weekly average',data:[...pad,...rate],borderColor:'#f59e0b',borderDash:[6,4]}],f.every(v=>v==null)?'Forecast: Insufficient Data.':`Forecast totals for 7 / 30 / 90 days: ${f.join(' / ')} units.`,'Week or horizon','Units per week');
+  };
+  Object.keys(d.history).sort().forEach(p=>part.add(new Option(p,p)));
+  part.onchange=demand;range.onchange=months;demand();months();
+}).catch(()=>cards.textContent='Analytics could not be loaded.');
+</script></body></html>

@@ -1,0 +1,44 @@
+{
+    "draft_id": "DRAFT-BRG-204-20261222",
+    "document_type": "PURCHASE_REQUEST_DRAFT",
+    "request_date": "2026-12-22",
+    "policy_version": "DOC3_V2",
+    "part": {
+        "part_code": "BRG-204",
+        "description": "Deep groove ball bearing 20x47x14 sealed",
+        "quantity": 14,
+        "unit_price_inr": 450.0,
+        "estimated_total_inr": 6300.0
+    },
+    "supplier": {
+        "supplier_id": "S001",
+        "supplier_name": "Apex Bearings & Drives",
+        "lead_days": 12,
+        "payment_terms": "Net 30",
+        "express_available": "Yes"
+    },
+    "inventory_evidence": {
+        "usable_stock_before_emergency": 8.0,
+        "emergency_quantity": 3.0,
+        "projected_usable_after_emergency": 5.0,
+        "forecast_30d": 16.28,
+        "confirmed_incoming": 5.0,
+        "suggested_quantity": 14.0
+    },
+    "approval": {
+        "required_approver": "Store Manager",
+        "approval_status": "NOT APPROVED",
+        "human_approval_required": true
+    },
+    "supplier_checks": {
+        "catalogue_price_inr": 450.0,
+        "price_difference_percent": 0.0,
+        "price_check": "PRICE WITHIN POLICY LIMIT",
+        "payment_review": "SUPPLIER TERMS AVAILABLE"
+    },
+    "review_notes": [],
+    "draft_status": "AWAITING HUMAN APPROVAL",
+    "automatic_purchase_order": false,
+    "purchase_order_created": false,
+    "purchase_order_sent": false
+}

@@ -1,0 +1,11 @@
+# Inventory and Reorder Policy (effective 2026-01-01)
+- Usable stock = on_hand - reserved. Confirmed incoming = open orders not marked Delayed.
+- Demand basis: average weekly usage of the last 13 weeks (last 6 weeks for new parts).
+- Reorder level = ceil(avg weekly x lead_days / 7) + safety stock.
+- Reorder when usable + confirmed incoming <= reorder level.
+- Suggested quantity = max(0, ceil(30-day forecast) + safety stock - usable - confirmed incoming).
+- Cover (weeks) = (usable + all open orders) / avg weekly.
+- Excess risk HIGH: non-critical part with no use for 26 weeks, or machine decommissioned, or cover > 52 weeks.
+- Excess risk MEDIUM: cover 26 to 52 weeks, or High-criticality part with no recent use.
+- Excess risk LOW: all other cases. Never dispose of critical spares without engineer review.
+- A difference between system and physical count must be verified before ordering.

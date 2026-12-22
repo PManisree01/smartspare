@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What-If Simulation | SmartSpare AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172033}
+header{background:#142b52;color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+header h1{font-size:21px;margin:0}header a{color:white;text-decoration:none;background:#294b7e;padding:10px 14px;border-radius:7px;font-size:13px}
+main{max-width:1200px;margin:28px auto;padding:0 20px}.intro{margin-bottom:22px}.intro h2{margin:0 0 7px}.intro p{color:#68758a;margin:0}
+.panel,.metric{background:white;border:1px solid #e4eaf2;border-radius:12px;padding:20px}
+.controls{display:grid;grid-template-columns:2fr 1fr;gap:15px;margin-bottom:18px}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:8px}select,input,button{font:inherit;padding:11px;border:1px solid #d8e0eb;border-radius:7px;width:100%}
+button{background:#2463c7;color:white;border:0;font-weight:bold;cursor:pointer}button:hover{background:#174da5}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.metric small{color:#718096}.metric strong{display:block;font-size:25px;margin-top:9px}
+.table-wrap{overflow-x:auto;margin-top:14px}table{border-collapse:collapse;width:100%;min-width:850px}th,td{text-align:left;padding:12px;border-bottom:1px solid #edf0f5;font-size:13px}th{background:#f7f9fc;color:#59677d}
+.pill{padding:5px 8px;border-radius:20px;font-size:11px;font-weight:bold}.HIGH{background:#ffebe8;color:#b9382b}.MEDIUM{background:#fff4dc;color:#946200}.LOW{background:#e5f7ed;color:#167348}
+.note{color:#748096;font-size:12px;margin-top:12px}.status{padding:12px;margin-top:12px;background:#eef4ff;border-radius:8px;color:#254b83;font-size:13px}
+@media(max-width:750px){.controls{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><h1>SmartSpare AI · What-If Simulation</h1><a href="/">← Dashboard</a></header>
+<main>
+<section class="intro"><h2>Inventory Scenario Simulator</h2><p>Explore how demand changes, supplier delays and emergency requirements affect spare-part stock.</p></section>
+<section class="panel">
+<div class="controls">
+ <div><label for="scenario">Choose one of the five scenarios</label><select id="scenario"></select></div>
+ <div style="align-self:end"><button id="loadBtn">Run / Refresh Scenario</button></div>
+</div>
+<div id="status" class="status">Loading available scenarios…</div>
+</section>
+<section class="metrics">
+ <div class="metric"><small>Parts in scenario</small><strong id="partsCount">—</strong></div>
+ <div class="metric"><small>High-risk parts</small><strong id="highCount">—</strong></div>
+ <div class="metric"><small>Parts needing reorder</small><strong id="reorderCount">—</strong></div>
+ <div class="metric"><small>Suggested order units</small><strong id="orderTotal">—</strong></div>
+</section>
+<section class="panel">
+<h3 id="tableTitle">Scenario results</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Part code</th><th>Forecast (30 days)</th><th>Adjusted demand</th><th>Usable stock</th><th>Projected closing stock</th><th>Suggested order</th><th>Risk</th><th>Decision</th></tr></thead>
+<tbody id="results"><tr><td colspan="8">Choose a scenario to view results.</td></tr></tbody>
+</table></div>
+<p class="note">Results are loaded from the project's prepared what-if simulation report. A suggested quantity is a decision-support output, not an automatic purchase order.</p>
+</section>
+</main>
+<script>
+const scenarioSelect=document.getElementById('scenario');
+const statusBox=document.getElementById('status');
+const resultBody=document.getElementById('results');
+function safe(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function loadScenarios(){
+ try{
+  const response=await fetch('/api/simulation-scenarios');
+  if(!response.ok) throw new Error('Could not load scenario list');
+  const names=await response.json();
+  scenarioSelect.innerHTML=names.map(n=>`<option value="${safe(n)}">${safe(n.replaceAll('_',' '))}</option>`).join('');
+  statusBox.textContent=`${names.length} scenarios available. Select one and run the simulation.`;
+  await loadScenario();
+ }catch(e){statusBox.textContent=e.message+'. Check that Flask is running and the simulation CSV exists.';}
+}
+async function loadScenario(){
+ const name=scenarioSelect.value;
+ if(!name)return;
+ statusBox.textContent='Loading scenario results…';
+ try{
+  const response=await fetch('/api/simulations/scenario/'+encodeURIComponent(name));
+  if(!response.ok)throw new Error('Scenario API returned an error');
+  const rows=await response.json();
+  document.getElementById('tableTitle').textContent='Results: '+name.replaceAll('_',' ');
+  document.getElementById('partsCount').textContent=rows.length;
+  document.getElementById('highCount').textContent=rows.filter(r=>String(r.stock_risk).toUpperCase()==='HIGH').length;
+  document.getElementById('reorderCount').textContent=rows.filter(r=>Number(r.suggested_order_qty)>0).length;
+  document.getElementById('orderTotal').textContent=rows.reduce((s,r)=>s+Number(r.suggested_order_qty||0),0);
+  resultBody.innerHTML=rows.length?rows.map(r=>`<tr>
+   <td><b>${safe(r.part_code)}</b></td><td>${Number(r.baseline_forecast_30d||0).toFixed(2)}</td>
+   <td>${Number(r.adjusted_demand||0).toFixed(2)}</td><td>${safe(r.usable_stock)}</td>
+   <td>${Number(r.projected_closing_stock||0).toFixed(2)}</td><td><b>${safe(r.suggested_order_qty)}</b></td>
+   <td><span class="pill ${safe(String(r.stock_risk||'').toUpperCase())}">${safe(r.stock_risk)}</span></td>
+   <td>${safe(r.decision)}</td></tr>`).join(''):'<tr><td colspan="8">No records found for this scenario.</td></tr>';
+  statusBox.textContent=`Loaded ${rows.length} part records for ${name}.`;
+ }catch(e){statusBox.textContent=e.message;resultBody.innerHTML='<tr><td colspan="8">Unable to load results.</td></tr>';}
+}
+document.getElementById('loadBtn').addEventListener('click',loadScenario);
+scenarioSelect.addEventListener('change',loadScenario);
+loadScenarios();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+supplier_id,supplier_name,total_orders,received_orders,open_orders,delayed_open_orders,fulfilled_quantity,on_time_rate_pct,average_delay_days,average_quoted_lead_days,express_available,express_surcharge_pct
+S001,Apex Bearings & Drives,32,27,4,1,388,14.81,2.85,12.34,Yes,25
+S002,QuickSpare Industrial,12,12,0,0,276,41.67,0.92,3.5,Yes,40
+S003,Deccan Electro Controls,28,27,1,0,154,37.04,0.93,16.07,Yes,30
+S004,Nova Traders,3,3,0,0,96,33.33,0.67,6.0,No,0

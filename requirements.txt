@@ -1,0 +1,12 @@
+
+Flask==3.1.0
+pandas
+numpy
+scikit-learn
+joblib
+scipy
+gunicorn
+
+SQLAlchemy
+psycopg[binary]
+argon2-cffi

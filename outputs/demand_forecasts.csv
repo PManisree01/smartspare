@@ -1,0 +1,28 @@
+part_code,history_weeks,confidence,forecast_7_days,forecast_30_days,forecast_90_days,method
+BRG-204,52,High,3.03,16.28,43.36,Random Forest
+BRG204-A,52,High,0.0,0.0,0.0,ZERO_RECENT_DEMAND_RULE
+BRG-305,52,High,1.72,9.75,24.71,Random Forest
+MTR-101,52,High,0.35,1.73,4.65,Random Forest
+MTR-102,52,High,0.0,0.0,0.0,ZERO_RECENT_DEMAND_RULE
+BLT-B52,52,High,2.31,10.86,25.98,Random Forest
+BLT-T10,52,High,3.15,19.99,64.01,Random Forest
+BLT-C90,52,High,0.32,1.82,4.66,Random Forest
+SNS-PX18,52,High,2.46,11.34,26.51,Random Forest
+SNS-TH10,52,High,0.33,1.7,5.08,Random Forest
+SNS-PR05,52,High,0.64,4.55,13.11,Random Forest
+SNS-LS02,6,Low,1.5,6.22,15.8,Recent Average
+FLT-101,52,High,1.8,12.04,26.95,Random Forest
+FLT-202,52,High,0.0,0.0,0.0,ZERO_RECENT_DEMAND_RULE
+FLT-303,52,High,2.93,18.76,59.3,Random Forest
+VLV-SOL2,52,High,0.42,2.2,6.6,Random Forest
+VLV-CHK1,52,High,0.64,3.43,10.42,Random Forest
+VLV-REL3,52,High,0.0,0.0,0.0,ZERO_RECENT_DEMAND_RULE
+SEL-35,52,High,4.76,26.78,77.97,Random Forest
+CPL-L95,52,High,0.48,1.94,4.82,Random Forest
+GRS-EP2,52,High,6.05,32.7,84.85,Random Forest
+SEL-PRS9,52,High,0.0,0.0,0.0,ZERO_RECENT_DEMAND_RULE
+CHN-08B,52,High,0.62,2.67,9.01,Random Forest
+HTR-500,52,High,3.64,24.06,73.3,Random Forest
+FUS-10A,52,High,5.49,29.34,81.1,Random Forest
+FLT101,52,High,0.0,0.0,0.0,ZERO_RECENT_DEMAND_RULE
+SNS-PX18B,0,Unavailable,,,,Insufficient history

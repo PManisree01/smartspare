@@ -1,0 +1,7 @@
+machine_id,model,name,line,criticality,status
+M01,CNV-500,Conveyor,Line 1,High,Active
+M02,CMP-220,Air Compressor,Utility,High,Active
+M03,PMP-75,Coolant Pump,Line 2,Medium,Active
+M04,PKG-900,Packaging Machine,Line 3,High,Active
+M05,MIX-310,Mixer,Line 2,Medium,Active
+M06,PRS-150,Old Hydraulic Press,Line 4,Low,Decommissioned

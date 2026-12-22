@@ -1,0 +1,22 @@
+anomaly_type,reference,severity,details
+STOCK_COUNT_MISMATCH,SNS-PX18,HIGH,"System stock: 9, Physical stock: 6, Difference: -3"
+UNUSUAL_SUPPLIER_DELAY,PO0004,HIGH,Supplier: S001; Part: BRG-305; Delay: 10 days
+UNUSUAL_SUPPLIER_DELAY,PO0013,HIGH,Supplier: S001; Part: BLT-B52; Delay: 6 days
+UNUSUAL_SUPPLIER_DELAY,PO0016,HIGH,Supplier: S001; Part: BLT-T10; Delay: 6 days
+UNUSUAL_SUPPLIER_DELAY,PO0019,HIGH,Supplier: S001; Part: BLT-C90; Delay: 6 days
+UNUSUAL_SUPPLIER_DELAY,PO0052,HIGH,Supplier: S001; Part: CPL-L95; Delay: 6 days
+UNUSUAL_SUPPLIER_DELAY,PO0058,HIGH,Supplier: S001; Part: CHN-08B; Delay: 9 days
+DELAYED_PURCHASE_ORDER,PO0070,HIGH,Supplier: S001; Part: BLT-T10; Expected date: 2026-12-18 00:00:00
+UNUSUAL_DEMAND_SPIKE,BLT-B52,HIGH,Date: 2026-05-18; Usage: 6; Historical median: 1.0; Threshold: 3; Human forecast review required.
+UNUSUAL_DEMAND_SPIKE,BLT-T10,HIGH,Date: 2026-11-30; Usage: 9; Historical median: 1.0; Threshold: 3; Human forecast review required.
+UNUSUAL_DEMAND_SPIKE,BLT-T10,HIGH,Date: 2026-12-07; Usage: 7; Historical median: 1.0; Threshold: 3; Human forecast review required.
+UNUSUAL_DEMAND_SPIKE,BRG-305,HIGH,Date: 2026-03-02; Usage: 4; Historical median: 1.0; Threshold: 3; Human forecast review required.
+UNUSUAL_DEMAND_SPIKE,BRG-305,HIGH,Date: 2026-03-23; Usage: 4; Historical median: 1.0; Threshold: 3; Human forecast review required.
+UNUSUAL_DEMAND_SPIKE,BRG-305,HIGH,Date: 2026-05-11; Usage: 4; Historical median: 1.0; Threshold: 3; Human forecast review required.
+UNUSUAL_DEMAND_SPIKE,BRG-305,HIGH,Date: 2026-07-13; Usage: 5; Historical median: 1.0; Threshold: 3; Human forecast review required.
+UNUSUAL_DEMAND_SPIKE,FLT-101,HIGH,Date: 2026-02-16; Usage: 6; Historical median: 1.0; Threshold: 3; Human forecast review required.
+UNUSUAL_DEMAND_SPIKE,FLT-101,HIGH,Date: 2026-03-02; Usage: 4; Historical median: 1.0; Threshold: 3; Human forecast review required.
+UNUSUAL_DEMAND_SPIKE,FLT-101,HIGH,Date: 2026-03-16; Usage: 5; Historical median: 1.5; Threshold: 4.5; Human forecast review required.
+UNUSUAL_DEMAND_SPIKE,HTR-500,HIGH,Date: 2026-11-30; Usage: 7; Historical median: 0.0; Threshold: 3; Human forecast review required.
+UNUSUAL_DEMAND_SPIKE,HTR-500,HIGH,Date: 2026-12-07; Usage: 8; Historical median: 1.0; Threshold: 3; Human forecast review required.
+UNUSUAL_DEMAND_SPIKE,VLV-SOL2,HIGH,Date: 2026-10-05; Usage: 4; Historical median: 1.0; Threshold: 3; Human forecast review required.

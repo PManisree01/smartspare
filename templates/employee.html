@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SmartSpare AI | My workshop</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#071222;--panel:#0f1f36;--line:#213a5c;--blue:#3d8bff;--teal:#2dd4bf;--amber:#fbbf24;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 85% -10%,#123a6b,transparent),var(--bg);color:#e8f1ff;font:15px Barlow,system-ui,sans-serif;display:flex;min-height:100vh}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;margin:0 0 10px}h1{font-size:40px}
+nav{width:200px;padding:20px 12px;background:#0a182c;border-right:1px solid var(--line)}
+button,input,select,textarea{font:inherit;color:inherit;background:#0a182c;border:1px solid var(--line);border-radius:6px;padding:8px 12px}
+button{cursor:pointer}button:hover,button:focus-visible{border-color:var(--teal)}.go{background:var(--blue);color:#04101f;font-weight:600}
+nav button{display:block;width:100%;text-align:left;border:0;margin:3px 0}nav button.on{background:var(--panel);box-shadow:inset 3px 0 var(--teal)}
+main{flex:1;padding:26px;min-width:0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0}
+.tile{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c,var(--blue));border-radius:4px 4px 12px 12px;padding:14px}.tile b{font:700 24px 'Barlow Condensed'}
+.Available{--c:var(--teal)}.Low{--c:var(--amber)}.Unavailable{--c:var(--red)}
+.steps{display:flex;gap:4px;margin:10px 0}.steps span{flex:1;border-top:5px solid var(--line);font-size:12px}.steps span.done{border-color:var(--teal)}
+input[type=number]{width:80px}textarea{width:100%}
+@media(max-width:700px){body{display:block}nav{width:100%;display:flex;overflow-x:auto;padding:8px}nav button{white-space:nowrap}main{padding:16px}}
+</style></head><body>
+<nav id="nav" aria-label="Sections"></nav><main id="view" aria-live="polite">Loading your workshop…</main>
+<script>
+const CSRF="{{ csrf }}",pages=['Home','Catalogue','Machine map','Warehouse','Cart','My requests','What-if'];
+let D,tab='Home',cart={},query='';
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const part=c=>D.parts.find(p=>p.code==c);
+const card=p=>`<article class="tile ${p.state}"><b>${esc(p.code)}</b><div>${esc(p.desc)}</div><p>${p.state}: ${p.usable} usable, ${p.reserved} reserved<br>Criticality ${esc(p.crit)}, lead time ${p.lead} days<br>Verified for: ${p.verified.join(', ')||'none recorded'}${p.unverified.length?'<br>Needs technical verification: '+p.unverified.join(', '):''}</p><button onclick="add('${esc(p.code)}')">Add to cart</button></article>`;
+const grid=a=>`<div class="grid">${a.join('')||'<p>Nothing to show yet.</p>'}</div>`;
+function find(){const words=query.toLowerCase().split(/\W+/).filter(w=>w&&!['find','a','an','the','for','machine','part','need','i'].includes(w));
+ const m=words.find(w=>/^m\d+$/.test(w))?.toUpperCase(),rest=words.filter(w=>!/^m\d+$/.test(w));
+ return D.parts.filter(p=>(!m||p.verified.includes(m))&&rest.every(w=>`${p.code} ${p.name} ${p.desc} ${p.abbr}`.toLowerCase().includes(w.replace(/s$/,''))))}
+const views={
+Home(){const r=D.requests,n=s=>r.filter(x=>s.includes(x.status)).length;return `<h1>Hello, ${esc(D.user)}</h1>${D.role!='employee'?'<a href="/portal" style="color:var(--teal)">Open approval centre</a>':''}`+grid([['Total requests',r.length],['Pending',n(['Submitted','Under Review'])],['Approved',n(['Approved','Awaiting Procurement','Ready for Pickup'])],['Completed',n(['Delivered','Closed'])]].map(([k,v])=>`<div class="tile">${k}<br><b>${v}</b></div>`))+'<h2>Updates on your requests</h2>'+grid(r.filter(x=>x.decided_at).slice(0,5).map(x=>`<div class="tile">#${x.id} ${esc(x.part_code)}: <b>${esc(x.status)}</b><br>${esc(x.comment)}<br>${esc(x.decided_at)}</div>`))+'<h2>Open maintenance jobs</h2>'+grid(D.jobs.map(j=>{const p=part(j.part_code);return `<div class="tile ${p&&p.usable<j.qty?'Unavailable':'Available'}">${esc(j.machine_id)} needs ${j.qty} × ${esc(j.part_code)}<br>by ${esc(j.required_date)}<br>${esc(j.notes)}<br>${p&&p.usable<j.qty?'Stock is short':'Stock covers this job alone'}</div>`}))},
+Catalogue(){return `<h1>Find a part</h1><input id="q" value="${esc(query)}" placeholder="Try: bearing for machine M01" size="34" oninput="query=this.value;$('res').innerHTML=grid(find().map(card))"> <button onclick="speak()">Speak</button><div id="res">${grid(find().map(card))}</div>`},
+'Machine map'(){return '<h1>Machine map</h1>'+D.machines.map(m=>`<h2>${esc(m.machine_id)} ${esc(m.name)} (${esc(m.line)})</h2>`+grid(D.parts.filter(p=>p.verified.includes(m.machine_id)).map(p=>`<button class="tile ${p.state}" onclick="query='${esc(p.code)}';show('Catalogue')"><b>${esc(p.code)}</b><br>${p.state}${p.crit=='High'?', critical':''}${p.verified.length>1?', shared':''}</button>`))).join('')},
+Warehouse(){return '<h1>Warehouse bins</h1><p>Illustrative grid in bin order. It is not a floor plan.</p>'+grid([...D.parts].sort((a,b)=>String(a.bin).localeCompare(String(b.bin))).map(p=>`<div class="tile ${p.state}"><b>${esc(p.bin)}</b><br>${esc(p.code)}<br>${p.usable} usable</div>`))},
+Cart(){const k=Object.keys(cart);if(!k.length)return '<h1>Cart</h1><p>Your cart is empty. Add parts from the Catalogue.</p>';return '<h1>Cart</h1>'+k.map(c=>`<p>${esc(c)} <input type="number" min="1" value="${cart[c]}" onchange="cart['${esc(c)}']=+this.value"> <button onclick="delete cart['${esc(c)}'];show('Cart')">Remove</button></p>`).join('')+`<p><select id="m">${D.machines.map(m=>`<option>${esc(m.machine_id)}</option>`).join('')}</select> <select id="u"><option>Normal</option><option>High</option><option>Emergency</option></select></p><textarea id="why" placeholder="Why do you need these parts?" maxlength="400"></textarea><p><button class="go" onclick="send()">Send for approval</button></p><p id="msg" role="alert"></p>`},
+'My requests'(){const st=['Submitted','Under Review','Approved','Ready for Pickup','Delivered','Closed'];return '<h1>My requests</h1>'+(D.requests.map(r=>`<div class="tile"><b>#${r.id} ${esc(r.part_code)} × ${r.quantity}</b> ${esc(r.status)}<div class="steps">${r.status=='Rejected'?'':st.map((s,i)=>`<span class="${i<=st.indexOf(r.status=='Awaiting Procurement'?'Approved':r.status)?'done':''}">${s}</span>`).join('')}</div>${esc(r.urgency)}: ${esc(r.reason)}<br>Sent ${esc(r.created_at)}${r.decided_at?`<br>Updated ${esc(r.decided_at)}: ${esc(r.comment)}`:''}</div><br>`).join('')||'<p>No requests yet.</p>')+'<button onclick="download()">Download my records</button>'},
+'What-if'(){return `<h1>What if?</h1><p>An estimate only. Nothing in stock or orders changes.</p><select id="wp">${D.parts.map(p=>`<option>${esc(p.code)}</option>`).join('')}</select> Extra units needed <input id="wx" type="number" min="0" value="3"> Delay in days <input id="wd" type="number" min="0" value="7"> <button class="go" onclick="sim()">Estimate</button><p id="out"></p>`}};
+function show(t){tab=t;$('nav').innerHTML=pages.map(p=>`<button class="${p==t?'on':''}" onclick="show('${p}')">${p}${p=='Cart'?` (${Object.keys(cart).length})`:''}</button>`).join('');$('view').innerHTML=views[t]()}
+function add(c){cart[c]=(cart[c]||0)+1;show(tab)}
+function sim(){const p=part($('wp').value),left=p.usable-(+$('wx').value);$('out').textContent=`${left<0?'Short by '+-left+' units.':left+' units would remain.'} A new order would take about ${p.lead+(+$('wd').value)} days. ${left<0?'Suggested action: raise a High urgency request.':''}`}
+function speak(){const S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S)return alert('Voice search is not supported in this browser.');const s=new S();s.onresult=e=>{query=e.results[0][0].transcript.replace(/\bm (\d)/i,'m0$1');show('Catalogue')};s.start()}
+async function send(){if(!confirm('Send these parts for approval?'))return;const r=await fetch('/api/employee/request',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF':CSRF},body:JSON.stringify({items:Object.entries(cart).map(([code,qty])=>({code,qty})),machine:$('m').value,urgency:$('u').value,reason:$('why').value})});const j=await r.json();if(!r.ok)return $('msg').textContent=j.error;cart={};await load();show('My requests')}
+function download(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D.requests,null,2)],{type:'application/json'}));a.download='my-requests.json';a.click()}
+async function load(){const r=await fetch('/api/employee/data');if(!r.ok)throw 0;D=await r.json()}
+load().then(()=>show(tab)).catch(()=>$('view').textContent='Could not load your data. Sign in again.');
+</script></body></html>

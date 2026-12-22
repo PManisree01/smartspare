@@ -1,0 +1,746 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Predictive Spare Parts AI | Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            background: #ffffff;
+            border-right: 1px solid #e8edf4;
+            padding: 28px 18px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px 34px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: #eaf1ff;
+            color: #3569d4;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .brand h2 {
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .brand p {
+            font-size: 11px;
+            color: #8490a3;
+            margin-top: 3px;
+        }
+
+        .nav-label {
+            font-size: 10px;
+            color: #9aa4b5;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            padding: 14px 12px 10px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            margin-bottom: 5px;
+            border-radius: 9px;
+            color: #66738a;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #edf3ff;
+            color: #3569d4;
+        }
+
+        .nav-icon {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 34px 42px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 34px;
+        }
+
+        .topbar h1 {
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .topbar p {
+            font-size: 13px;
+            color: #8993a5;
+            margin-top: 6px;
+        }
+
+        .system-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            border: 1px solid #e6ebf2;
+            padding: 10px 15px;
+            border-radius: 9px;
+            font-size: 12px;
+            color: #536176;
+        }
+
+        .green-dot {
+            height: 8px;
+            width: 8px;
+            background: #21b77a;
+            border-radius: 50%;
+        }
+
+        /* SECTION */
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 32px;
+        }
+
+        .metric-card {
+            background: white;
+            border: 1px solid #e9edf4;
+            border-radius: 13px;
+            padding: 22px;
+        }
+
+        .metric-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 19px;
+        }
+
+        .metric-label {
+            color: #8490a3;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .metric-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            display: grid;
+            place-items: center;
+            background: #edf3ff;
+            color: #3569d4;
+            font-size: 16px;
+        }
+
+        .metric-value {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .metric-subtitle {
+            font-size: 11px;
+            color: #929bad;
+            margin-top: 7px;
+        }
+
+        /* PANELS */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #e9edf4;
+            border-radius: 13px;
+            padding: 24px;
+            min-width: 0;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .panel-header h3 {
+            font-size: 15px;
+        }
+
+        .panel-header span {
+            font-size: 11px;
+            color: #8993a5;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px 0;
+            border-bottom: 1px solid #f0f2f6;
+            font-size: 12px;
+        }
+
+        .data-row:last-child {
+            border-bottom: none;
+        }
+
+        .data-row strong {
+            font-weight: 700;
+        }
+
+        .tag {
+            padding: 5px 9px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .tag-high {
+            background: #fff0ed;
+            color: #d65b45;
+        }
+
+        .tag-medium {
+            background: #fff7e8;
+            color: #bd8121;
+        }
+
+        .tag-low {
+            background: #eaf8f1;
+            color: #21865c;
+        }
+
+        /* QUICK ACTIONS */
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 28px;
+        }
+
+        .action-card {
+            background: white;
+            border: 1px solid #e9edf4;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .action-card h4 {
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .action-card p {
+            font-size: 11px;
+            color: #8a94a5;
+            line-height: 1.6;
+        }
+
+        .action-link {
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #3569d4;
+            text-decoration: none;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1100px) {
+            .metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 65px;
+                padding: 20px 8px;
+            }
+
+            .brand {
+                padding: 0 3px 25px;
+            }
+
+            .brand-text,
+            .nav-label,
+            .nav-text {
+                display: none;
+            }
+
+            .nav-link {
+                justify-content: center;
+                padding: 12px 5px;
+            }
+
+            .main {
+                margin-left: 65px;
+                width: calc(100% - 65px);
+                padding: 22px 14px;
+            }
+
+            .metrics {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                gap: 15px;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">P</div>
+
+            <div class="brand-text">
+                <h2>Predictive AI</h2>
+                <p>SPARE PARTS INTELLIGENCE</p>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <a href="/" class="nav-link active">
+            <span class="nav-icon">▦</span>
+            <span class="nav-text">Overview</span>
+        </a>
+
+        <a href="/analytics" class="nav-link">
+            <span class="nav-icon">◔</span>
+            <span class="nav-text">Analytics</span>
+        </a>
+
+        <a href="/inventory" class="nav-link">
+            <span class="nav-icon">▤</span>
+            <span class="nav-text">Inventory</span>
+        </a>
+
+        <a href="/forecasts" class="nav-link">
+            <span class="nav-icon">◷</span>
+            <span class="nav-text">Demand Forecasts</span>
+        </a>
+
+        <a href="/suppliers" class="nav-link">
+            <span class="nav-icon">▣</span>
+            <span class="nav-text">Suppliers</span>
+        </a>
+
+        <a href="/anomalies" class="nav-link">
+            <span class="nav-icon">⚠</span>
+            <span class="nav-text">Anomalies</span>
+        </a>
+
+        <div class="nav-label">INTELLIGENCE</div>
+
+        <a href="/simulation" class="nav-link">
+            <span class="nav-icon">⌘</span>
+            <span class="nav-text">What-if Simulation</span>
+        </a>
+
+        <a href="/search" class="nav-link">
+            <span class="nav-icon">⌕</span>
+            <span class="nav-text">Spare Parts Search</span>
+        </a>
+
+        <a href="/policies" class="nav-link">
+            <span class="nav-icon">▧</span>
+            <span class="nav-text">Policy Assistant</span>
+        </a>
+
+        <a href="/procurement" class="nav-link">
+            <span class="nav-icon">✧</span>
+            <span class="nav-text">AI Procurement</span>
+        </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Dashboard Overview</h1>
+
+                <p>
+                    Monitor inventory, forecast demand and manage procurement intelligence.
+                </p>
+            </div>
+
+            <div class="system-status">
+                <span class="green-dot"></span>
+                Backend Connected
+            </div>
+
+        </header>
+
+
+        <!-- KPI METRICS -->
+
+        <h2 class="section-title">Operational Overview</h2>
+
+        <section class="metrics">
+
+            <div class="metric-card">
+                <div class="metric-top">
+                    <span class="metric-label">Total Spare Parts</span>
+                    <span class="metric-icon">▤</span>
+                </div>
+
+                <div class="metric-value" id="totalParts">--</div>
+
+                <p class="metric-subtitle">Parts tracked in catalogue</p>
+            </div>
+
+
+            <div class="metric-card">
+                <div class="metric-top">
+                    <span class="metric-label">Usable Inventory</span>
+                    <span class="metric-icon">▣</span>
+                </div>
+
+                <div class="metric-value" id="usableStock">--</div>
+
+                <p class="metric-subtitle">Available units after reservations</p>
+            </div>
+
+
+            <div class="metric-card">
+                <div class="metric-top">
+                    <span class="metric-label">High Stockout Risk</span>
+                    <span class="metric-icon">⚠</span>
+                </div>
+
+                <div class="metric-value" id="highRisk">--</div>
+
+                <p class="metric-subtitle">Parts requiring attention</p>
+            </div>
+
+
+            <div class="metric-card">
+                <div class="metric-top">
+                    <span class="metric-label">Active Suppliers</span>
+                    <span class="metric-icon">▣</span>
+                </div>
+
+                <div class="metric-value" id="totalSuppliers">--</div>
+
+                <p class="metric-subtitle">Suppliers in the dataset</p>
+            </div>
+
+        </section>
+
+
+        <!-- DATA PANELS -->
+
+        <section class="content-grid">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h3>Inventory Risk Summary</h3>
+                    <span>Prepared analysis</span>
+                </div>
+
+                <div class="data-row">
+                    <span>High stockout risk</span>
+                    <strong id="highRiskDetail">--</strong>
+                </div>
+
+                <div class="data-row">
+                    <span>Medium stockout risk</span>
+                    <strong id="mediumRisk">--</strong>
+                </div>
+
+                <div class="data-row">
+                    <span>High excess inventory risk</span>
+                    <strong id="excessRisk">--</strong>
+                </div>
+
+                <div class="data-row">
+                    <span>Total inventory on hand</span>
+                    <strong id="totalOnHand">--</strong>
+                </div>
+
+                <div class="data-row">
+                    <span>Reserved inventory</span>
+                    <strong id="totalReserved">--</strong>
+                </div>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h3>System Intelligence</h3>
+                    <span>Current dataset</span>
+                </div>
+
+                <div class="data-row">
+                    <span>Detected anomalies</span>
+                    <strong id="anomalyCount">--</strong>
+                </div>
+
+                <div class="data-row">
+                    <span>High severity anomalies</span>
+                    <span class="tag tag-high" id="highAnomalies">--</span>
+                </div>
+
+                <div class="data-row">
+                    <span>Supplier orders</span>
+                    <strong id="supplierOrders">--</strong>
+                </div>
+
+                <div class="data-row">
+                    <span>Open purchase orders</span>
+                    <strong id="openOrders">--</strong>
+                </div>
+
+                <div class="data-row">
+                    <span>Simulation scenarios</span>
+                    <strong id="scenarioCount">--</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+
+        <h2 class="section-title" style="margin-top:32px;">
+            Intelligence Modules
+        </h2>
+
+        <section class="quick-actions">
+
+            <div class="action-card">
+                <h4>Demand Forecasting</h4>
+                <p>
+                    Explore 7, 30 and 90-day spare parts demand forecasts.
+                </p>
+                <a href="/forecasts" class="action-link">
+                    Explore forecasts →
+                </a>
+            </div>
+
+            <div class="action-card">
+                <h4>What-if Simulation</h4>
+                <p>
+                    Review prepared demand, supplier delay and emergency scenarios.
+                </p>
+                <a href="/simulation" class="action-link">
+                    View simulations →
+                </a>
+            </div>
+
+            <div class="action-card">
+                <h4>AI Procurement Assistant</h4>
+                <p>
+                    Process maintenance requests and prepare purchase drafts for review.
+                </p>
+                <a href="/procurement" class="action-link">
+                    Open assistant →
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- DASHBOARD DATA CONNECTION -->
+
+<script>
+
+async function loadDashboard() {
+
+    try {
+
+        const [
+            inventory,
+            suppliers,
+            anomalies,
+            simulations
+        ] = await Promise.all([
+
+            fetch("/api/inventory-overview").then(r => r.json()),
+
+            fetch("/api/supplier-summary").then(r => r.json()),
+
+            fetch("/api/anomaly-summary").then(r => r.json()),
+
+            fetch("/api/simulation-summary").then(r => r.json())
+
+        ]);
+
+
+        // INVENTORY METRICS
+
+        document.getElementById("totalParts").textContent =
+            inventory.total_parts ?? "--";
+
+        document.getElementById("usableStock").textContent =
+            inventory.total_usable ?? "--";
+
+        document.getElementById("highRisk").textContent =
+            inventory.high_stockout_risk ?? "--";
+
+        document.getElementById("highRiskDetail").textContent =
+            inventory.high_stockout_risk ?? "--";
+
+        document.getElementById("mediumRisk").textContent =
+            inventory.medium_stockout_risk ?? "--";
+
+        document.getElementById("excessRisk").textContent =
+            inventory.high_excess_risk ?? "--";
+
+        document.getElementById("totalOnHand").textContent =
+            inventory.total_on_hand ?? "--";
+
+        document.getElementById("totalReserved").textContent =
+            inventory.total_reserved ?? "--";
+
+
+        // SUPPLIER METRICS
+
+        document.getElementById("totalSuppliers").textContent =
+            suppliers.total_suppliers ?? "--";
+
+        document.getElementById("supplierOrders").textContent =
+            suppliers.total_orders ?? "--";
+
+        document.getElementById("openOrders").textContent =
+            suppliers.total_open ?? "--";
+
+
+        // ANOMALY METRICS
+
+        document.getElementById("anomalyCount").textContent =
+            anomalies.total_anomalies ?? "--";
+
+        document.getElementById("highAnomalies").textContent =
+            anomalies.high_severity ?? "--";
+
+
+        // SIMULATION METRICS
+
+        document.getElementById("scenarioCount").textContent =
+            simulations.total_scenarios ?? "--";
+
+    }
+
+    catch (error) {
+
+        console.error("Dashboard loading error:", error);
+
+        document.querySelector(".system-status").innerHTML =
+            '<span style="color:#d65b45;">Backend data unavailable</span>';
+
+    }
+
+}
+
+loadDashboard();
+
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartSpare AI Portal</title>
+<style>
+:root{color-scheme:dark}body{margin:0 auto;max-width:900px;padding:20px;background:#0b1220;color:#e6edf7;font-family:system-ui,sans-serif}
+a{color:#38bdf8}section,article{background:#131c2e;border:1px solid #24324d;border-radius:14px;padding:14px;margin:14px 0}
+input,select,button{padding:8px;margin:4px 2px;border-radius:8px;border:1px solid #24324d;background:#0b1220;color:inherit}button{background:#0e7490;cursor:pointer}
+</style></head><body>
+{% macro token() %}<input type="hidden" name="csrf" value="{{ csrf }}">{% endmacro %}
+<h1>SmartSpare AI</h1>
+{% if error or message %}<section role="alert">{{ error or message }}</section>{% endif %}
+{% if view == 'login' %}
+<form method="post">{{ token() }}<input name="username" placeholder="Username" required><input name="password" type="password" placeholder="Password" required><button>Sign in</button></form>
+{% elif view == 'password' %}
+<h2>Set a new password</h2><form method="post">{{ token() }}<input name="password" type="password" minlength="16" autocomplete="new-password" required><button>Save</button></form>
+{% else %}
+<p>{{ me.username }} ({{ me.role }}) {% if staff %}· <a href="/">Dashboard</a> · <a href="/analytics">Analytics</a>{% endif %}</p>
+<form method="post" action="/logout">{{ token() }}<button>Sign out</button></form>
+<section><h2>Request a spare part</h2><form method="post">{{ token() }}<input type="hidden" name="action" value="request">
+<select name="part">{% for p in parts %}<option>{{ p }}</option>{% endfor %}</select>
+<input name="quantity" type="number" min="1" max="10000" placeholder="Qty" required>
+<select name="urgency"><option>Normal</option><option>High</option><option>Emergency</option></select>
+<input name="reason" placeholder="Reason" maxlength="500" required><button>Submit</button></form></section>
+<h2>{{ 'Approval centre' if staff else 'My requests' }}</h2>
+{% for r in rows %}<article><b>#{{ r.id }} {{ r.part_code }} × {{ r.quantity }}</b> · {{ r.urgency }} · <b>{{ r.status }}</b><br>{{ r.username }}: {{ r.reason }} ({{ r.created_at }})
+{% if r.decided_by %}<br>{{ r.decided_by }} at {{ r.decided_at }}: {{ r.comment }}{% endif %}
+{% if staff and r.next and r.user_id != me.id %}<form method="post">{{ token() }}<input type="hidden" name="action" value="decide"><input type="hidden" name="id" value="{{ r.id }}"><input name="comment" placeholder="Comment">
+{% for s in r.next %}<button name="status" value="{{ s }}">{{ s }}</button>{% endfor %}</form>{% endif %}</article>{% else %}<p>No requests yet.</p>{% endfor %}
+{% if staff %}<section><h2>Accounts</h2><form method="post">{{ token() }}<input type="hidden" name="action" value="create"><input name="username" placeholder="New username" required>
+<select name="role"><option>employee</option>{% if me.role == 'superadmin' %}<option>admin</option>{% endif %}</select><button>Create</button></form>
+{% for x in users %}<form method="post">{{ token() }}{{ x.username }} · {{ x.role }} · {{ 'active' if x.active else 'disabled' }} <input type="hidden" name="action" value="toggle"><input type="hidden" name="id" value="{{ x.id }}">{% if x.role != 'superadmin' and (me.role == 'superadmin' or x.role == 'employee') %}<button>{{ 'Disable' if x.active else 'Enable' }}</button>{% endif %}</form>{% endfor %}</section>
+<section><h2>Audit log</h2>{% for a in log %}<div>{{ a.at }} · {{ a.actor }} · {{ a.action }}</div>{% endfor %}</section>{% endif %}
+{% endif %}</body></html>

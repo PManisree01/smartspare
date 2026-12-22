@@ -1,0 +1,324 @@
+{
+    "approved_request": {
+        "parsed_request": {
+            "original_message": "Machine M01 needs 3 BRG-204 bearings urgently within 24 hours.",
+            "machine_id": "M01",
+            "part_code": "BRG-204",
+            "quantity": 3,
+            "urgency": "HIGH",
+            "required_within_hours": 24,
+            "missing_fields": [],
+            "status": "STRUCTURED REQUEST EXTRACTED"
+        },
+        "workflow_status": "DRAFT PREPARED - HUMAN APPROVAL REQUIRED",
+        "compatibility_status": "Approved",
+        "coordinator_result": {
+            "coordinator": "Multi-Agent Coordinator",
+            "part_code": "BRG-204",
+            "request_date": "2026-12-22",
+            "required_within_hours": 24,
+            "emergency_quantity": 3.0,
+            "usable_stock_before_emergency": 8.0,
+            "emergency_quantity_covered": 3.0,
+            "emergency_shortage": 0,
+            "projected_usable_after_emergency": 5.0,
+            "forecast_30d": 16.28,
+            "confirmed_incoming": 5.0,
+            "original_suggested_reorder_quantity": 11.0,
+            "revised_suggested_reorder_quantity": 14.0,
+            "supplier": "Apex Bearings & Drives",
+            "supplier_lead_days": "12",
+            "urgent_decision": "EMERGENCY NEED CAN BE COVERED BY USABLE STOCK",
+            "procurement_decision": "PREPARE PURCHASE DRAFT FOR HUMAN REVIEW",
+            "physical_count_mismatch": false,
+            "compatibility_unconfirmed": false,
+            "inventory_agent": {
+                "agent": "Inventory Intelligence Agent",
+                "part_code": "BRG-204",
+                "on_hand": 12.0,
+                "reserved": 4.0,
+                "usable_stock": 8.0,
+                "physical_count": "12",
+                "count_mismatch": false,
+                "avg_weekly_demand": 3.5,
+                "forecast_30d": 16.28,
+                "lead_days": 12.0,
+                "safety_stock": 7.0,
+                "reorder_level": 13.0,
+                "confirmed_incoming": 5.0,
+                "stockout_risk": "MEDIUM",
+                "excess_inventory_risk": "LOW",
+                "reorder_trigger": true,
+                "original_suggested_qty": 11.0,
+                "suggested_qty": 11.0,
+                "forecast_confidence": "High",
+                "forecast_method": "Random Forest",
+                "status": "ANALYSIS COMPLETED"
+            },
+            "procurement_agent": {
+                "agent": "Procurement Intelligence Agent",
+                "part_code": "BRG-204",
+                "supplier_id": "S001",
+                "supplier_name": "Apex Bearings & Drives",
+                "unit_price": "450",
+                "lead_days": "12",
+                "supplier_express_available": "Yes",
+                "purchase_orders": [
+                    {
+                        "po_id": "PO0001",
+                        "part_code": "BRG-204",
+                        "supplier_id": "S001",
+                        "qty_ordered": 28,
+                        "qty_received": 28,
+                        "unit_price": 450.05,
+                        "order_date": "2026-06-29",
+                        "quoted_lead_days": 12,
+                        "expected_date": "2026-07-11",
+                        "received_date": "2026-07-15",
+                        "status": "Received",
+                        "order_type": "Normal"
+                    },
+                    {
+                        "po_id": "PO0002",
+                        "part_code": "BRG-204",
+                        "supplier_id": "S001",
+                        "qty_ordered": 28,
+                        "qty_received": 28,
+                        "unit_price": 456.19,
+                        "order_date": "2026-03-10",
+                        "quoted_lead_days": 12,
+                        "expected_date": "2026-03-22",
+                        "received_date": "2026-03-22",
+                        "status": "Received",
+                        "order_type": "Normal"
+                    },
+                    {
+                        "po_id": "PO0003",
+                        "part_code": "BRG-204",
+                        "supplier_id": "S001",
+                        "qty_ordered": 28,
+                        "qty_received": 27,
+                        "unit_price": 448.07,
+                        "order_date": "2026-03-01",
+                        "quoted_lead_days": 12,
+                        "expected_date": "2026-03-13",
+                        "received_date": "2026-03-15",
+                        "status": "Received",
+                        "order_type": "Normal"
+                    },
+                    {
+                        "po_id": "PO0067",
+                        "part_code": "BRG-204",
+                        "supplier_id": "S001",
+                        "qty_ordered": 5,
+                        "qty_received": 0,
+                        "unit_price": 450.0,
+                        "order_date": "2026-12-22",
+                        "quoted_lead_days": 12,
+                        "expected_date": "2027-01-03",
+                        "received_date": NaN,
+                        "status": "Open",
+                        "order_type": "Normal"
+                    }
+                ],
+                "open_purchase_orders": [
+                    {
+                        "po_id": "PO0067",
+                        "part_code": "BRG-204",
+                        "supplier_id": "S001",
+                        "qty_ordered": 5,
+                        "qty_received": 0,
+                        "unit_price": 450.0,
+                        "order_date": "2026-12-22",
+                        "quoted_lead_days": 12,
+                        "expected_date": "2027-01-03",
+                        "received_date": NaN,
+                        "status": "Open",
+                        "order_type": "Normal"
+                    }
+                ],
+                "compatibility": [
+                    {
+                        "machine_id": "M01",
+                        "status": "Approved",
+                        "approved_by": "Maintenance Engineer"
+                    },
+                    {
+                        "machine_id": "M05",
+                        "status": "Approved",
+                        "approved_by": "Maintenance Engineer"
+                    }
+                ],
+                "policies": {
+                    "compatibility": [
+                        {
+                            "source_file": "DOC1_compatibility_substitutes.md",
+                            "heading": "Part Compatibility and Substitutes (effective 2026-01-01)",
+                            "text": "Only parts marked Approved in compatibility.csv may be issued to a machine.",
+                            "score": 0.5152529342824971
+                        },
+                        {
+                            "source_file": "DOC1_compatibility_substitutes.md",
+                            "heading": "Part Compatibility and Substitutes (effective 2026-01-01)",
+                            "text": "Matching names, codes or dimensions never prove compatibility.",
+                            "score": 0.47604039239564333
+                        },
+                        {
+                            "source_file": "DOC1_compatibility_substitutes.md",
+                            "heading": "Part Compatibility and Substitutes (effective 2026-01-01)",
+                            "text": "SNS-PX18B is an approved substitute for SNS-PX18 on M01 and M04. Issuing it still needs user confirmation.",
+                            "score": 0.43233417961381027
+                        },
+                        {
+                            "source_file": "DOC1_compatibility_substitutes.md",
+                            "heading": "Part Compatibility and Substitutes (effective 2026-01-01)",
+                            "text": "BRG204-A is an open-type bearing with similar dimensions. It is NOT an approved substitute. It needs written confirmation from the Maintenance Engineer.",
+                            "score": 0.3659387973957065
+                        },
+                        {
+                            "source_file": "DOC1_compatibility_substitutes.md",
+                            "heading": "Part Compatibility and Substitutes (effective 2026-01-01)",
+                            "text": "BRG-305 does not fit M01. BLT-B52 does not fit M04.",
+                            "score": 0.32646930493212367
+                        }
+                    ],
+                    "urgent_approval": [
+                        {
+                            "source_file": "DOC3_urgent_procurement_approval_v2.md",
+                            "heading": "Urgent Procurement and Approval Limits v2",
+                            "text": "Above Rs 25,000 and up to Rs 2,00,000: Purchase Manager approves.",
+                            "score": 0.4956307226508611
+                        },
+                        {
+                            "source_file": "DOC3_urgent_procurement_approval_v2.md",
+                            "heading": "Urgent Procurement and Approval Limits v2",
+                            "text": "No order is placed automatically. The system only prepares drafts.",
+                            "score": 0.4593208789417744
+                        },
+                        {
+                            "source_file": "DOC3_urgent_procurement_approval_v2.md",
+                            "heading": "Urgent Procurement and Approval Limits v2",
+                            "text": "Substitutes need Maintenance Engineer approval.",
+                            "score": 0.3989334765578694
+                        },
+                        {
+                            "source_file": "DOC3_urgent_procurement_approval_v2.md",
+                            "heading": "Urgent Procurement and Approval Limits v2",
+                            "text": "Above Rs 2,00,000: Plant Head approves.",
+                            "score": 0.39505305260958484
+                        },
+                        {
+                            "source_file": "DOC3_urgent_procurement_approval_v2.md",
+                            "heading": "Urgent Procurement and Approval Limits v2",
+                            "text": "Order value up to Rs 25,000: Store Manager approves.",
+                            "score": 0.3831675474044561
+                        }
+                    ],
+                    "supplier_rules": [
+                        {
+                            "source_file": "DOC4_supplier_delivery_purchase_rules.md",
+                            "heading": "Supplier Delivery and Purchase Rules (effective 2026-01-01)",
+                            "text": "A delayed order is not confirmed supply until the supplier gives a new date.",
+                            "score": 0.7004735020764966
+                        },
+                        {
+                            "source_file": "DOC4_supplier_delivery_purchase_rules.md",
+                            "heading": "Supplier Delivery and Purchase Rules (effective 2026-01-01)",
+                            "text": "S004 Nova: no terms on file. Orders need Purchase Manager review.",
+                            "score": 0.5333066658375999
+                        },
+                        {
+                            "source_file": "DOC4_supplier_delivery_purchase_rules.md",
+                            "heading": "Supplier Delivery and Purchase Rules (effective 2026-01-01)",
+                            "text": "S001 Apex: regular supplier, Net 30, express +25%.",
+                            "score": 0.4983089323450606
+                        },
+                        {
+                            "source_file": "DOC4_supplier_delivery_purchase_rules.md",
+                            "heading": "Supplier Delivery and Purchase Rules (effective 2026-01-01)",
+                            "text": "S003 Deccan: Net 45, express +30%.",
+                            "score": 0.48738922135398505
+                        },
+                        {
+                            "source_file": "DOC4_supplier_delivery_purchase_rules.md",
+                            "heading": "Supplier Delivery and Purchase Rules (effective 2026-01-01)",
+                            "text": "S002 QuickSpare: express supplier, advance payment, express +40%.",
+                            "score": 0.43682338352826955
+                        }
+                    ]
+                },
+                "status": "ANALYSIS COMPLETED"
+            },
+            "human_approval_required": true,
+            "automatic_purchase_order": false
+        },
+        "purchase_draft": {
+            "draft_id": "DRAFT-BRG-204-20261222",
+            "document_type": "PURCHASE_REQUEST_DRAFT",
+            "request_date": "2026-12-22",
+            "policy_version": "DOC3_V2",
+            "part": {
+                "part_code": "BRG-204",
+                "description": "Deep groove ball bearing 20x47x14 sealed",
+                "quantity": 14,
+                "unit_price_inr": 450.0,
+                "estimated_total_inr": 6300.0
+            },
+            "supplier": {
+                "supplier_id": "S001",
+                "supplier_name": "Apex Bearings & Drives",
+                "lead_days": 12,
+                "payment_terms": "Net 30",
+                "express_available": "Yes"
+            },
+            "inventory_evidence": {
+                "usable_stock_before_emergency": 8.0,
+                "emergency_quantity": 3.0,
+                "projected_usable_after_emergency": 5.0,
+                "forecast_30d": 16.28,
+                "confirmed_incoming": 5.0,
+                "suggested_quantity": 14.0
+            },
+            "approval": {
+                "required_approver": "Store Manager",
+                "approval_status": "NOT APPROVED",
+                "human_approval_required": true
+            },
+            "supplier_checks": {
+                "catalogue_price_inr": 450.0,
+                "price_difference_percent": 0.0,
+                "price_check": "PRICE WITHIN POLICY LIMIT",
+                "payment_review": "SUPPLIER TERMS AVAILABLE"
+            },
+            "review_notes": [],
+            "draft_status": "AWAITING HUMAN APPROVAL",
+            "automatic_purchase_order": false,
+            "purchase_order_created": false,
+            "purchase_order_sent": false,
+            "maintenance_request": {
+                "machine_id": "M01",
+                "requested_quantity": 3,
+                "urgency": "HIGH",
+                "required_within_hours": 24,
+                "original_message": "Machine M01 needs 3 BRG-204 bearings urgently within 24 hours."
+            }
+        }
+    },
+    "unconfirmed_substitute_request": {
+        "parsed_request": {
+            "original_message": "Machine M01 needs 3 BRG204-A bearings urgently within 24 hours.",
+            "machine_id": "M01",
+            "part_code": "BRG204-A",
+            "quantity": 3,
+            "urgency": "HIGH",
+            "required_within_hours": 24,
+            "missing_fields": [],
+            "status": "STRUCTURED REQUEST EXTRACTED"
+        },
+        "workflow_status": "BLOCKED - COMPATIBILITY NOT APPROVED",
+        "compatibility_status": "Unconfirmed",
+        "coordinator_result": null,
+        "purchase_draft": null,
+        "required_action": "Obtain written Maintenance Engineer confirmation."
+    }
+}

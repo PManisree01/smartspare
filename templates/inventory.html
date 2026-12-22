@@ -1,0 +1,840 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inventory Management | Predictive Spare Parts AI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            background: #fff;
+            border-right: 1px solid #e8edf4;
+            padding: 28px 18px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 10px 35px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            background: #eaf1ff;
+            color: #3569d4;
+            border-radius: 12px;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .brand h2 {
+            font-size: 16px;
+        }
+
+        .brand p {
+            font-size: 10px;
+            color: #8993a5;
+            margin-top: 3px;
+        }
+
+        .nav-label {
+            font-size: 10px;
+            color: #9aa4b5;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 12px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            margin-bottom: 5px;
+            border-radius: 9px;
+            text-decoration: none;
+            color: #66738a;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #edf3ff;
+            color: #3569d4;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 35px 42px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .topbar p {
+            color: #8993a5;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .back-link {
+            text-decoration: none;
+            background: white;
+            border: 1px solid #e5eaf1;
+            color: #526078;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 17px;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+            margin-bottom: 30px;
+        }
+
+        .metric {
+            background: white;
+            border: 1px solid #e9edf4;
+            border-radius: 12px;
+            padding: 21px;
+        }
+
+        .metric-label {
+            color: #8490a3;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .metric-value {
+            font-size: 27px;
+            font-weight: 800;
+            margin-top: 13px;
+        }
+
+        .metric-description {
+            color: #929bad;
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        .table-panel {
+            background: white;
+            border: 1px solid #e9edf4;
+            border-radius: 13px;
+            padding: 23px;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .table-header h2 {
+            font-size: 16px;
+        }
+
+        .search-box {
+            width: 280px;
+            padding: 11px 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .search-box:focus {
+            border-color: #7196e8;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th {
+            background: #f8f9fc;
+            color: #8490a3;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            text-align: left;
+            padding: 14px 12px;
+        }
+
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #f0f2f6;
+            font-size: 12px;
+        }
+
+        tbody tr:hover {
+            background: #fafbfe;
+        }
+
+        .part-code {
+            color: #3569d4;
+            font-weight: 700;
+        }
+
+        .risk {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .high {
+            background: #fff0ed;
+            color: #d65b45;
+        }
+
+        .medium {
+            background: #fff7e8;
+            color: #bd8121;
+        }
+
+        .low {
+            background: #eaf8f1;
+            color: #21865c;
+        }
+
+        .view-button {
+            background: #edf3ff;
+            color: #3569d4;
+            border: none;
+            padding: 7px 11px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .view-button:hover {
+            background: #dce8ff;
+        }
+
+        .message {
+            padding: 18px;
+            text-align: center;
+            color: #8993a5;
+            font-size: 12px;
+        }
+
+        /* DETAIL MODAL */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 32, 52, .35);
+            z-index: 10;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 550px;
+            max-height: 85vh;
+            overflow-y: auto;
+            border-radius: 14px;
+            padding: 26px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            font-size: 18px;
+        }
+
+        .close {
+            border: none;
+            background: none;
+            font-size: 23px;
+            cursor: pointer;
+            color: #758197;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eef1f5;
+            font-size: 12px;
+        }
+
+        .detail-row span:first-child {
+            color: #8490a3;
+        }
+
+        .detail-row strong {
+            text-align: right;
+        }
+
+        @media(max-width: 1100px) {
+            .metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                width: 65px;
+                padding: 20px 8px;
+            }
+
+            .brand {
+                padding: 0 3px 25px;
+            }
+
+            .brand-text,
+            .nav-label,
+            .nav-text {
+                display: none;
+            }
+
+            .nav-link {
+                justify-content: center;
+                padding: 12px 5px;
+            }
+
+            .main {
+                margin-left: 65px;
+                padding: 22px 14px;
+            }
+
+            .metrics {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar,
+            .table-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">P</div>
+
+            <div class="brand-text">
+                <h2>Predictive AI</h2>
+                <p>SPARE PARTS INTELLIGENCE</p>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <a href="/" class="nav-link">
+            <span>▦</span>
+            <span class="nav-text">Overview</span>
+        </a>
+
+        <a href="/analytics" class="nav-link">
+            <span class="nav-icon">◔</span>
+            <span class="nav-text">Analytics</span>
+        </a>
+
+        <a href="/inventory" class="nav-link active">
+            <span>▤</span>
+            <span class="nav-text">Inventory</span>
+        </a>
+
+        <a href="/forecasts" class="nav-link">
+            <span>◷</span>
+            <span class="nav-text">Demand Forecasts</span>
+        </a>
+
+        <a href="/suppliers" class="nav-link">
+            <span>▣</span>
+            <span class="nav-text">Suppliers</span>
+        </a>
+
+        <a href="/anomalies" class="nav-link">
+            <span>⚠</span>
+            <span class="nav-text">Anomalies</span>
+        </a>
+
+        <div class="nav-label">INTELLIGENCE</div>
+
+        <a href="/simulation" class="nav-link">
+            <span>⌘</span>
+            <span class="nav-text">What-if Simulation</span>
+        </a>
+
+        <a href="/search" class="nav-link">
+            <span>⌕</span>
+            <span class="nav-text">Spare Parts Search</span>
+        </a>
+
+        <a href="/policies" class="nav-link">
+            <span>▧</span>
+            <span class="nav-text">Policy Assistant</span>
+        </a>
+
+        <a href="/procurement" class="nav-link">
+            <span>✧</span>
+            <span class="nav-text">AI Procurement</span>
+        </a>
+
+    </aside>
+
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Inventory Management</h1>
+                <p>Monitor stock availability, inventory risks and reorder requirements.</p>
+            </div>
+
+            <a href="/" class="back-link">← Dashboard</a>
+        </header>
+
+
+        <h2 class="section-title">Inventory Overview</h2>
+
+        <section class="metrics">
+
+            <div class="metric">
+                <div class="metric-label">Total Spare Parts</div>
+                <div class="metric-value" id="totalParts">--</div>
+                <div class="metric-description">Tracked catalogue items</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">Total Stock</div>
+                <div class="metric-value" id="totalStock">--</div>
+                <div class="metric-description">Units currently on hand</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">Usable Stock</div>
+                <div class="metric-value" id="usableStock">--</div>
+                <div class="metric-description">After reserved quantities</div>
+            </div>
+
+            <div class="metric">
+                <div class="metric-label">High Stockout Risk</div>
+                <div class="metric-value" id="highRisk">--</div>
+                <div class="metric-description">Parts requiring attention</div>
+            </div>
+
+        </section>
+
+
+        <section class="table-panel">
+
+            <div class="table-header">
+                <h2>Spare Parts Inventory</h2>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    class="search-box"
+                    placeholder="Search part code or description..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Part Code</th>
+                            <th>Description</th>
+                            <th>On Hand</th>
+                            <th>Reserved</th>
+                            <th>Usable</th>
+                            <th>Stockout Risk</th>
+                            <th>Excess Risk</th>
+                            <th>Suggested Order</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="inventoryTable">
+                        <tr>
+                            <td colspan="9" class="message">
+                                Loading inventory data...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div id="resultCount" class="message"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- PART DETAILS MODAL -->
+
+    <div class="modal" id="detailModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2 id="modalTitle">Part Details</h2>
+
+                <button class="close" onclick="closeModal()">
+                    &times;
+                </button>
+            </div>
+
+            <div id="modalBody"></div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        let inventoryData = [];
+
+
+        function riskClass(value) {
+
+            const risk = String(value || "LOW").toLowerCase();
+
+            if (risk === "high") return "high";
+            if (risk === "medium") return "medium";
+
+            return "low";
+        }
+
+
+        function safeNumber(value) {
+
+            const number = Number(value);
+
+            return Number.isFinite(number) ? number : 0;
+
+        }
+
+
+        function escapeHTML(value) {
+
+            return String(value ?? "").replace(/[&<>"']/g, character => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            })[character]);
+
+        }
+
+
+        async function loadInventory() {
+
+            try {
+
+                const [inventoryResponse, overviewResponse] =
+                    await Promise.all([
+                        fetch("/api/inventory"),
+                        fetch("/api/inventory-overview")
+                    ]);
+
+                if (!inventoryResponse.ok || !overviewResponse.ok) {
+                    throw new Error("Unable to retrieve inventory data.");
+                }
+
+                inventoryData = await inventoryResponse.json();
+
+                const overview = await overviewResponse.json();
+
+                document.getElementById("totalParts").textContent =
+                    overview.total_parts;
+
+                document.getElementById("totalStock").textContent =
+                    overview.total_on_hand;
+
+                document.getElementById("usableStock").textContent =
+                    overview.total_usable;
+
+                document.getElementById("highRisk").textContent =
+                    overview.high_stockout_risk;
+
+                renderInventory(inventoryData);
+
+            }
+
+            catch (error) {
+
+                console.error(error);
+
+                document.getElementById("inventoryTable").innerHTML = `
+                    <tr>
+                        <td colspan="9" class="message">
+                            Inventory data could not be loaded.
+                        </td>
+                    </tr>
+                `;
+
+            }
+
+        }
+
+
+        function renderInventory(data) {
+
+            const table = document.getElementById("inventoryTable");
+
+            if (!data.length) {
+
+                table.innerHTML = `
+                    <tr>
+                        <td colspan="9" class="message">
+                            No matching spare parts found.
+                        </td>
+                    </tr>
+                `;
+
+                document.getElementById("resultCount").textContent =
+                    "0 parts found";
+
+                return;
+
+            }
+
+
+            table.innerHTML = data.map((part, index) => {
+
+                const code = escapeHTML(part.part_code);
+                const description = escapeHTML(part.description);
+
+                const stockout = part.stockout_risk || "LOW";
+                const excess = part.excess_inventory_risk || "LOW";
+
+                const usable = safeNumber(part.usable_stock);
+
+                const orderQty = safeNumber(part.suggested_order_qty);
+
+                return `
+                    <tr>
+
+                        <td class="part-code">${code}</td>
+
+                        <td>${description}</td>
+
+                        <td>${safeNumber(part.on_hand)}</td>
+
+                        <td>${safeNumber(part.reserved)}</td>
+
+                        <td><strong>${usable}</strong></td>
+
+                        <td>
+                            <span class="risk ${riskClass(stockout)}">
+                                ${escapeHTML(stockout)}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="risk ${riskClass(excess)}">
+                                ${escapeHTML(excess)}
+                            </span>
+                        </td>
+
+                        <td>${orderQty} units</td>
+
+                        <td>
+                            <button
+                                class="view-button"
+                                onclick="showDetails('${escapeHTML(part.part_code)}')">
+                                View
+                            </button>
+                        </td>
+
+                    </tr>
+                `;
+
+            }).join("");
+
+
+            document.getElementById("resultCount").textContent =
+                `${data.length} spare parts displayed`;
+
+        }
+
+
+        document.getElementById("searchInput").addEventListener(
+            "input",
+            function () {
+
+                const query = this.value.toLowerCase().trim();
+
+                const filtered = inventoryData.filter(part => {
+
+                    const code = String(part.part_code || "").toLowerCase();
+
+                    const description =
+                        String(part.description || "").toLowerCase();
+
+                    return code.includes(query) ||
+                           description.includes(query);
+
+                });
+
+                renderInventory(filtered);
+
+            }
+        );
+
+
+        function showDetails(partCode) {
+
+              const part = inventoryData.find(
+                 item => item.part_code === partCode
+              );
+
+              if (!part) return;
+
+              document.getElementById("modalTitle").textContent =
+                part.part_code || "Part Details";
+
+
+            const fields = [
+
+                ["Description", part.description],
+                ["Part Code", part.part_code],
+                ["On Hand", part.on_hand],
+                ["Reserved", part.reserved],
+                ["Usable Stock", part.usable_stock],
+                ["Physical Count", part.physical_count],
+                ["Average Weekly Demand", part.avg_weekly_demand],
+                ["30-Day Forecast", part.forecast_30_days],
+                ["Lead Time (Days)", part.lead_days],
+                ["Safety Stock", part.safety_stock],
+                ["Reorder Level", part.reorder_level],
+                ["Confirmed Incoming", part.confirmed_incoming],
+                ["Stockout Risk", part.stockout_risk],
+                ["Excess Inventory Risk", part.excess_inventory_risk],
+                ["Reorder Trigger", part.reorder_trigger],
+                ["Suggested Order Quantity", part.suggested_order_qty],
+                ["Procurement Action", part.procurement_action]
+
+            ];
+
+
+            document.getElementById("modalBody").innerHTML =
+                fields.map(([label, value]) => `
+
+                    <div class="detail-row">
+
+                        <span>${escapeHTML(label)}</span>
+
+                        <strong>${escapeHTML(value ?? "Not available")}</strong>
+
+                    </div>
+
+                `).join("");
+
+
+            document.getElementById("detailModal").style.display = "flex";
+
+        }
+
+
+        function closeModal() {
+
+            document.getElementById("detailModal").style.display = "none";
+
+        }
+
+
+        document.getElementById("detailModal").addEventListener(
+            "click",
+            function(event) {
+
+                if (event.target === this) {
+                    closeModal();
+                }
+
+            }
+        );
+
+
+        loadInventory();
+
+    </script>
+
+</body>
+</html>

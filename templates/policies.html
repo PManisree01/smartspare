@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Policy Assistant | Predictive Spare Parts AI</title>
+
+<style>
+:root {
+  --bg:#f5f7fb;
+  --card:#fff;
+  --text:#172033;
+  --muted:#718096;
+  --line:#e7ebf2;
+  --blue:#315efb;
+  --green:#16845b;
+  --orange:#c77b16;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header {
+  background:#fff;
+  border-bottom:1px solid var(--line);
+  padding:18px 5%;
+}
+.brand { font-size:19px; font-weight:750; }
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:17px;
+  margin-top:15px;
+}
+nav a {
+  color:#65718a;
+  text-decoration:none;
+  font-size:13px;
+}
+nav a.active { color:var(--blue); font-weight:700; }
+main { max-width:1200px; margin:auto; padding:30px 5%; }
+h1 { margin:0 0 8px; font-size:28px; }
+.subtitle { color:var(--muted); margin-bottom:24px; line-height:1.6; }
+.panel {
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:22px;
+  margin-bottom:20px;
+}
+.panel h2 { font-size:18px; margin:0 0 16px; }
+label { display:block; font-size:13px; font-weight:650; margin-bottom:8px; }
+.controls {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 190px auto;
+  gap:12px;
+  align-items:end;
+}
+input {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  font-size:14px;
+}
+button {
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:12px 20px;
+  border-radius:8px;
+  font-weight:650;
+  cursor:pointer;
+}
+button:disabled { opacity:.6; cursor:wait; }
+.secondary {
+  background:#edf2ff;
+  color:var(--blue);
+}
+.hint { color:var(--muted); font-size:12px; margin-top:12px; line-height:1.6; }
+.results { display:flex; flex-direction:column; gap:13px; }
+.result {
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:17px;
+  background:#fff;
+}
+.result h3 { font-size:15px; margin:0 0 9px; }
+.result p { font-size:13px; line-height:1.7; margin:7px 0; }
+.meta { color:var(--muted); font-size:12px; }
+.tag {
+  display:inline-block;
+  background:#eaf1ff;
+  color:var(--blue);
+  border-radius:20px;
+  padding:5px 9px;
+  font-size:11px;
+  font-weight:700;
+  margin:0 5px 7px 0;
+}
+.source {
+  background:#f6f8fc;
+  border-left:3px solid var(--blue);
+  padding:12px;
+  border-radius:5px;
+  margin-top:10px;
+  font-size:12px;
+  line-height:1.6;
+}
+.status { color:var(--muted); font-size:13px; padding:12px 0; }
+.error { color:#c0392b; }
+.empty { color:var(--muted); padding:20px 0; font-size:13px; }
+.examples { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.examples button { padding:8px 11px; font-size:12px; }
+@media(max-width:700px) {
+  .controls { grid-template-columns:1fr; }
+  main { padding:22px 4%; }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="brand">Predictive Spare Parts AI</div>
+  <nav>
+    <a href="/">Overview</a>
+    <a href="/inventory">Inventory</a>
+    <a href="/forecasts">Forecasts</a>
+    <a href="/suppliers">Suppliers</a>
+    <a href="/anomalies">Anomalies</a>
+    <a href="/simulation">Simulation</a>
+    <a href="/search">Spare Parts Search</a>
+    <a class="active" href="/policies">Policy Assistant</a>
+    <a href="/procurement">AI Procurement</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Policy Assistant</h1>
+  <div class="subtitle">
+    Search inventory, compatibility, procurement approval and supplier policies.
+    Results are retrieved from prepared policy documents with effective-date filtering.
+  </div>
+
+  <section class="panel">
+    <h2>Ask a Policy Question</h2>
+
+    <div class="controls">
+      <div>
+        <label for="question">Your question</label>
+        <input id="question" type="search"
+          placeholder="Example: Who approves a purchase of ₹40,000?">
+      </div>
+
+      <div>
+        <label for="requestDate">Policy applicable date</label>
+        <input id="requestDate" type="date" value="2026-12-22">
+      </div>
+
+      <button id="searchButton" type="button" onclick="searchPolicy()">
+        Search Policies
+      </button>
+    </div>
+
+    <div class="examples">
+      <button class="secondary" onclick="setExample('Who approves a purchase of ₹40,000?')">₹40,000 approval</button>
+      <button class="secondary" onclick="setExample('Can BRG204-A replace BRG-204?')">Part compatibility</button>
+      <button class="secondary" onclick="setExample('What is the reorder policy?')">Reorder policy</button>
+      <button class="secondary" onclick="setExample('What are the supplier delivery terms?')">Supplier terms</button>
+    </div>
+
+    <div class="hint">
+      The selected date determines which effective policy version applies.
+      Always review the cited source before making procurement decisions.
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Retrieved Policy Information</h2>
+    <div id="status" class="status">Enter a question and select a date to search.</div>
+    <div id="results" class="results"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Policy Sources</h2>
+    <div id="sourcesStatus" class="status">
+      Source documents will appear after a search.
+    </div>
+    <div id="sources" class="results"></div>
+  </section>
+</main>
+
+<script>
+const questionInput = document.getElementById("question");
+const dateInput = document.getElementById("requestDate");
+const searchButton = document.getElementById("searchButton");
+
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+}
+
+function setExample(value) {
+  questionInput.value = value;
+  questionInput.focus();
+}
+
+function extractResults(data) {
+  if (Array.isArray(data)) return data;
+  if (!data || typeof data !== "object") return [];
+  for (const key of ["results","chunks","documents","sources","data"]) {
+    if (Array.isArray(data[key])) return data[key];
+  }
+  return [];
+}
+
+function displayResults(items) {
+  const container = document.getElementById("results");
+
+  if (!items.length) {
+    container.innerHTML =
+      '<div class="empty">No matching policy sections were returned. Try a different question.</div>';
+    return;
+  }
+
+  container.innerHTML = items.map((item,index) => {
+    const title = item.title || item.document_title ||
+      item.document_id || item.source || `Policy result ${index+1}`;
+
+    const content = item.content || item.text ||
+      item.chunk_text || item.details || item.snippet || "";
+
+    const source = item.source || item.document_id ||
+      item.source_id || "Policy document";
+
+    const version = item.version || item.policy_version || "";
+    const effective = item.effective_from || item.effective_date || "";
+    const end = item.effective_to || "";
+
+    return `
+      <article class="result">
+        <h3>${safe(title)}</h3>
+        <div>
+          <span class="tag">${safe(source)}</span>
+          ${version ? `<span class="tag">${safe(version)}</span>` : ""}
+        </div>
+        <p>${safe(content)}</p>
+        <div class="meta">
+          ${effective ? `Effective from: ${safe(effective)}` : ""}
+          ${end ? ` | Effective until: ${safe(end)}` : ""}
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function displaySources(items) {
+  const container = document.getElementById("sources");
+
+  if (!items.length) {
+    container.innerHTML =
+      '<div class="empty">No separate source records returned.</div>';
+    return;
+  }
+
+  container.innerHTML = items.map((item,index) => {
+    const source = item.source || item.document_id ||
+      item.source_id || item.title || `Source ${index+1}`;
+
+    const version = item.version || item.policy_version || "";
+    const content = item.content || item.text ||
+      item.chunk_text || item.details || "";
+
+    return `
+      <div class="source">
+        <strong>${safe(source)}</strong>
+        ${version ? ` — ${safe(version)}` : ""}
+        ${content ? `<p>${safe(content)}</p>` : ""}
+      </div>
+    `;
+  }).join("");
+}
+
+async function searchPolicy() {
+  const question = questionInput.value.trim();
+  const date = dateInput.value;
+
+  if (!question) {
+    document.getElementById("status").textContent =
+      "Enter a policy question first.";
+    questionInput.focus();
+    return;
+  }
+
+  if (!date) {
+    document.getElementById("status").textContent =
+      "Select the applicable policy date.";
+    return;
+  }
+
+  searchButton.disabled = true;
+  searchButton.textContent = "Searching...";
+
+  document.getElementById("status").textContent =
+    "Retrieving relevant policy sections...";
+
+  document.getElementById("results").innerHTML = "";
+  document.getElementById("sources").innerHTML = "";
+  document.getElementById("sourcesStatus").textContent =
+    "Loading policy sources...";
+
+  try {
+    const params = new URLSearchParams({
+      q: question,
+      date: date,
+      limit: "10"
+    });
+
+    const response = await fetch(
+      `/api/policies/search?${params.toString()}`
+    );
+
+    if (!response.ok) {
+      throw new Error(`Policy search failed (HTTP ${response.status}).`);
+    }
+
+    const data = await response.json();
+    const items = extractResults(data);
+
+    displayResults(items);
+
+    document.getElementById("status").textContent =
+      `${items.length} policy result(s) retrieved for ${date}.`;
+
+    const sourceParams = new URLSearchParams({
+      q: question,
+      date: date
+    });
+
+    const sourceResponse = await fetch(
+      `/api/policies/sources?${sourceParams.toString()}`
+    );
+
+    if (sourceResponse.ok) {
+      const sourceData = await sourceResponse.json();
+      const sourceItems = extractResults(sourceData);
+
+      displaySources(sourceItems);
+
+      document.getElementById("sourcesStatus").textContent =
+        `${sourceItems.length} source record(s) returned.`;
+    } else {
+      document.getElementById("sourcesStatus").textContent =
+        "Separate source endpoint did not return a successful response.";
+    }
+
+  } catch(error) {
+    document.getElementById("status").innerHTML =
+      `<span class="error">${safe(error.message)}</span>`;
+
+    document.getElementById("sourcesStatus").textContent =
+      "Unable to retrieve source documents.";
+  } finally {
+    searchButton.disabled = false;
+    searchButton.textContent = "Search Policies";
+  }
+}
+
+questionInput.addEventListener("keydown",event => {
+  if (event.key === "Enter") searchPolicy();
+});
+</script>
+
+</body>
+</html>
